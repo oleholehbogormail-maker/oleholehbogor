@@ -12,7 +12,6 @@
     "deploy": "astro build && npx wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.3"
   },
   "devDependencies": {

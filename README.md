@@ -8,6 +8,6 @@
 6. Pastikan domain `oleholehbogor.com` terhubung ke Worker di dashboard Cloudflare
 7. Di Google Search Console, tambahkan properti Domain `oleholehbogor.com`
 8. Verifikasi kepemilikan dengan record TXT yang diberikan Google di penyedia DNS domain, lalu klik Verify di Search Console
-9. Di menu Sitemaps Search Console, kirim `https://oleholehbogor.com/sitemap-index.xml`
+9. Di menu Sitemaps Search Console, kirim `https://oleholehbogor.com/sitemap.xml`
 
 Butuh Node.js 22.23.4 atau lebih baru (versi LTS terbaru disarankan).
