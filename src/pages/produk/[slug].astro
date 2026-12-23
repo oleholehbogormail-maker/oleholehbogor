@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import PreviewGambar from '../../components/PreviewGambar.astro';
 import Base from '../../layouts/Base.astro';
-import { semuaProduk } from '../../data';
+import { formatHarga, semuaProduk } from '../../data';
 export async function getStaticPaths() {
   return (await semuaProduk()).filter((p) => p.data.detail).map((item) => ({ params: { slug: item.id }, props: { item } }));
 }
@@ -19,7 +19,7 @@ const { Content } = await render(item);
     {d.gambar && <PreviewGambar src={d.gambar} alt={d.nama} width={320} height={320} variant="detail" />}
     <div class="detail-body"><Content /></div>
     <dl class="facts">
-      {d.harga && <div><dt>Harga tercantum</dt><dd>Sekitar Rp{d.harga.toLocaleString('id-ID')}</dd></div>}
+      {d.harga && <div><dt>Estimasi harga</dt><dd>{formatHarga(d.harga)}<small class="price-note">Harga dapat berubah; cek di toko</small></dd></div>}
       <div><dt>Daya tahan</dt><dd>{d.dayaTahan}</dd></div>
       {d.izinEdar && <div><dt>Izin edar</dt><dd>{d.izinEdar}</dd></div>}
       {d.namaToko && <div><dt>Toko</dt><dd>{d.namaToko}</dd></div>}
@@ -40,6 +40,7 @@ const { Content } = await render(item);
   .facts div { display: grid; grid-template-columns: minmax(130px, .7fr) 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
   dt { color: var(--muted); font-size: .78rem; }
   dd { margin: 0; color: var(--green-dark); font-size: .82rem; font-weight: 600; }
+  .price-note { display: block; margin-top: .2rem; color: var(--muted); font-size: .72rem; font-weight: 400; }
   .beli { display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; padding: .7rem 0; border-bottom: 1px solid var(--brick); color: var(--brick); font-size: .85rem; font-weight: 650; text-decoration: none; }
   .beli:hover { color: var(--green-dark); border-color: var(--green-dark); }
   @media (max-width: 500px) { .facts div { grid-template-columns: 1fr; gap: .2rem; } }

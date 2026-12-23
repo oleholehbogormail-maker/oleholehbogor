@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import PreviewGambar from './PreviewGambar.astro';
+import { formatHarga } from '../data';
 const { p } = Astro.props as { p: CollectionEntry<'produk'> };
 const d = p.data;
 const kategori = d.kategori.replaceAll('-', ' ');
@@ -17,8 +18,9 @@ const kategori = d.kategori.replaceAll('-', ' ');
     <p>{d.deskripsi}</p>
     <div class="product-bottom">
       <div class="price">
-        <small>Harga tercantum</small>
-        <strong>{d.harga ? `Rp${d.harga.toLocaleString('id-ID')}` : 'Cek di toko'}</strong>
+        <small>Estimasi harga</small>
+        <strong>{d.harga ? formatHarga(d.harga) : 'Cek di toko'}</strong>
+        {d.harga && <small class="price-note">Harga dapat berubah; cek di toko</small>}
       </div>
       <a class="beli" href={d.linkShopee} target="_blank" rel="sponsored nofollow noopener">Ke toko <span aria-hidden="true">↗</span></a>
     </div>
@@ -38,6 +40,7 @@ const kategori = d.kategori.replaceAll('-', ' ');
   .product-bottom { display: flex; align-items: end; justify-content: space-between; gap: .5rem; padding-top: .8rem; border-top: 1px solid var(--line); }
   .price small, .price strong { display: block; }
   .price small { color: var(--muted); font-size: .65rem; }
+  .price .price-note { margin-top: .2rem; }
   .price strong { margin-top: .1rem; color: var(--green-dark); font-size: .92rem; font-weight: 700; }
   .beli { display: inline-flex; min-height: 44px; align-items: center; gap: .4rem; flex: 0 0 auto; padding: .35rem 0; border-bottom: 1px solid var(--brick); color: var(--brick); font-size: .75rem; font-weight: 650; text-decoration: none; }
   .beli:hover { color: var(--green-dark); border-color: var(--green-dark); }
