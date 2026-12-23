@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { semuaArtikel } from '../../data';
+const artikel = (await semuaArtikel()).sort((a, b) => +b.data.tanggal - +a.data.tanggal);
+---
+<Base title="Cerita Bogor" description="Artikel dan tips memilih oleh-oleh khas Bogor.">
+  <section class="blog-hero" aria-labelledby="blog-title">
+    <span class="blog-hero-icon" aria-hidden="true">
+      <img src="/brand/icon.svg" alt="" width="60" height="60" />
+    </span>
+    <h1 id="blog-title">Blog</h1>
+  </section>
+  <section class="blog-index">
+    <p class="eyebrow">Jurnal perjalanan</p>
+    <p class="intro">Catatan tentang kota, jajanan, dan hal-hal kecil yang layak dibawa pulang.</p>
+    {artikel.length > 0 ? (
+      <ol class="article-list">
+        {artikel.map((a, i) => (
+          <li>
+            <span class="article-number">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <time datetime={a.data.tanggal.toISOString()}>{a.data.tanggal.toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'UTC' })}</time>
+              <h2><a href={`/blog/${a.id}/`}>{a.data.judul}</a></h2>
+              <p>{a.data.deskripsi}</p>
+            </div>
+            <a class="read-link" href={`/blog/${a.id}/`} aria-label={`Baca ${a.data.judul}`}>Baca <span aria-hidden="true">↗</span></a>
+          </li>
+        ))}
+      </ol>
+    ) : <p class="empty-note">Belum ada cerita yang diterbitkan.</p>}
+  </section>
+</Base>
+<style>
+  .blog-hero { position: relative; isolation: isolate; display: flex; min-height: 250px; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; padding: 3.5rem 0; background: var(--green); color: var(--surface); text-align: center; box-shadow: 0 0 0 100vmax var(--green); clip-path: inset(0 -100vmax); }
+  .blog-hero-icon { display: grid; width: 5rem; height: 5rem; place-items: center; border-radius: 50%; background: var(--paper); }
+  .blog-hero-icon img { width: 3.75rem; height: 3.75rem; }
+  .blog-hero h1 { margin: 0; color: var(--surface); font-size: clamp(2.45rem, 5.2vw, 4.35rem); font-weight: 760; letter-spacing: -.055em; line-height: 1.08; }
+  .blog-index { max-width: 900px; margin: auto; padding: 2rem 0 5rem; }
+  .eyebrow { margin: 0 0 .7rem; color: var(--brick); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .intro { max-width: 510px; margin: 1rem 0 2.7rem; color: var(--muted); font-size: .95rem; }
+  .article-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .article-list li { display: flex; min-width: 0; min-height: 230px; flex-direction: column; align-items: flex-start; gap: .8rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--card-shadow); }
+  .article-number { display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper); color: var(--brick); font-size: .7rem; font-variant-numeric: tabular-nums; }
+  time { color: var(--muted); font-size: .7rem; }
+  h2 { margin: .25rem 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 500; letter-spacing: -.025em; }
+  h2 a { color: var(--green-dark); text-decoration: none; }
+  h2 a:hover { color: var(--brick); }
+  .article-list p { margin: 0; color: var(--muted); font-size: .82rem; }
+  .read-link { display: inline-flex; min-height: 40px; align-items: center; gap: .4rem; margin-top: auto; color: var(--brick); font-size: .75rem; text-decoration: none; }
+  .empty-note { padding: 1.5rem 0; color: var(--muted); }
+  @media (max-width: 600px) {
+    .blog-hero { min-height: 200px; padding: 3rem 0; }
+    .blog-hero-icon { width: 4.5rem; height: 4.5rem; }
+    .blog-hero-icon img { width: 3.35rem; height: 3.35rem; }
+    .blog-hero h1 { font-size: clamp(2.3rem, 9.5vw, 3.35rem); }
+  }
+  @media (max-width: 650px) { .article-list { grid-template-columns: 1fr; } .article-list li { min-height: 0; } }
+</style>

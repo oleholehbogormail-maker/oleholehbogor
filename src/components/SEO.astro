@@ -1,0 +1,25 @@
+---
+interface Props { title: string; description: string; type?: 'website' | 'article'; schema?: object; }
+const { title, description, type = 'website', schema } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const crumbs = Astro.url.pathname.split('/').filter(Boolean);
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: new URL('/', Astro.site).href },
+    ...(crumbs.length ? [{ '@type': 'ListItem', position: 2, name: title, item: url }] : []),
+  ],
+};
+const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<title>{title} | oleholehbogor.com</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:type" content={type} />
+<meta property="og:locale" content="id_ID" />
+<script is:inline type="application/ld+json" set:html={json(breadcrumb)} />
+{schema && <script is:inline type="application/ld+json" set:html={json(schema)} />}

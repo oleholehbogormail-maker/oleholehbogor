@@ -1,0 +1,65 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  variant?: 'card' | 'detail';
+}
+
+const { src, alt, width, height, variant = 'card' } = Astro.props as Props;
+---
+<div class={`image-preview image-preview--${variant}`}>
+  <button
+    class="image-preview-trigger"
+    type="button"
+    aria-label={`Perbesar gambar: ${alt}`}
+    aria-haspopup="dialog"
+    data-preview-trigger
+  >
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  </button>
+  <dialog class="image-preview-dialog" aria-label={`Pratinjau ${alt}`} data-preview-dialog>
+    <form method="dialog">
+      <button class="image-preview-close" aria-label="Tutup pratinjau">×</button>
+    </form>
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    <p>{alt}</p>
+  </dialog>
+</div>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const trigger = target.closest<HTMLButtonElement>('[data-preview-trigger]');
+    if (trigger) {
+      trigger.parentElement?.querySelector<HTMLDialogElement>('[data-preview-dialog]')?.showModal();
+      return;
+    }
+
+    const dialog = target.closest<HTMLDialogElement>('[data-preview-dialog]');
+    if (dialog && target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  .image-preview { min-width: 0; }
+  .image-preview--card { width: 100%; height: 100%; }
+  .image-preview--detail { width: 100%; aspect-ratio: 1; margin-bottom: 1.5rem; }
+  .image-preview-trigger { display: grid; width: 100%; height: 100%; padding: 0; place-items: center; border: 0; background: #ece7df; cursor: zoom-in; }
+  .image-preview-trigger img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .image-preview-trigger:focus-visible { outline: 3px solid var(--brick); outline-offset: 3px; }
+  .image-preview-dialog { position: fixed; width: min(94vw, 880px); max-width: none; max-height: 92vh; padding: 3.2rem 1rem 1rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: 0 18px 70px #17181255; }
+  .image-preview-dialog::backdrop { background: #171812d9; }
+  .image-preview-dialog > img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(92vh - 6rem); margin: auto; object-fit: contain; }
+  .image-preview-dialog > p { margin: .75rem 0 0; color: var(--muted); font-size: .82rem; text-align: center; }
+  .image-preview-dialog form { position: absolute; top: .55rem; right: .65rem; }
+  .image-preview-close { display: grid; width: 44px; height: 44px; place-items: center; border: 0; background: transparent; color: var(--green-dark); cursor: pointer; font: inherit; font-size: 2rem; line-height: 1; }
+  .image-preview-close:focus-visible { outline: 2px solid var(--brick); outline-offset: 1px; }
+  @media (max-width: 600px) {
+    .image-preview-dialog { width: 96vw; max-height: 94vh; padding: 3rem .6rem .8rem; }
+    .image-preview-dialog > img { max-height: calc(94vh - 5.5rem); }
+  }
+</style>

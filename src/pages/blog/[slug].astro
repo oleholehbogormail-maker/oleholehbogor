@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { semuaArtikel } from '../../data';
+export async function getStaticPaths() {
+  return (await semuaArtikel()).map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const d = item.data;
+const { Content } = await render(item);
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: d.judul, description: d.deskripsi, datePublished: d.tanggal.toISOString() };
+---
+<Base title={d.judul} description={d.deskripsi} type="article" schema={schema}>
+  <article class="article-content">
+    <a class="back-link" href="/blog/">← Cerita lainnya</a>
+    <p class="eyebrow">Catatan Bogor · <time datetime={d.tanggal.toISOString()}>{d.tanggal.toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
+    <h1>{d.judul}</h1>
+    <p class="dek">{d.deskripsi}</p>
+    <div class="article-body"><Content /></div>
+  </article>
+</Base>
+<style>
+  .article-content { padding: 2rem 0 4rem; }
+  .back-link { color: var(--muted); font-size: .75rem; text-decoration: none; }
+  .back-link:hover { color: var(--brick); }
+  .eyebrow { margin: 3rem 0 .7rem; color: var(--brick); font-size: .7rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+  .eyebrow time { color: inherit; }
+  .dek { margin: 0 0 2rem; color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; line-height: 1.5; }
+  .article-body { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+</style>

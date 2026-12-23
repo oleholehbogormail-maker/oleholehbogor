@@ -1,0 +1,275 @@
+---
+import KartuProduk from '../components/KartuProduk.astro';
+import Base from '../layouts/Base.astro';
+import { brandSlug, semuaProduk } from '../data';
+
+const produk = await semuaProduk();
+const kategori = [...new Set(produk.map((p) => p.data.kategori))];
+const brands = [...new Set(produk.map((p) => p.data.brand))]
+  .map((nama) => ({
+    nama,
+    slug: brandSlug(nama),
+    jumlah: produk.filter((p) => p.data.brand === nama).length,
+  }))
+  .sort((a, b) => b.jumlah - a.jumlah || a.nama.localeCompare(b.nama, 'id'));
+const brandsPerSlide = 5;
+const brandSlides = Array.from({ length: Math.ceil(brands.length / brandsPerSlide) }, (_, i) =>
+  brands.slice(i * brandsPerSlide, i * brandsPerSlide + brandsPerSlide),
+);
+const namaKategori: Record<string, string> = {
+  'kue-dan-roti': 'Kue & Roti',
+  camilan: 'Camilan',
+  minuman: 'Minuman',
+  'tahan-lama': 'Tahan Lama',
+};
+---
+<Base title="Oleh-Oleh Khas Bogor" description="Daftar oleh-oleh khas Bogor, lengkap dengan informasi harga dan tautan ke toko penjual.">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Pilihan oleh-oleh khas Bogor</p>
+      <h1>Oleh-oleh khas Bogor, untuk dibawa pulang.</h1>
+      <p class="hero-intro">Jelajahi lapis talas, paket kue, dan camilan. Bandingkan informasi produk, lalu cek harga serta ketersediaan langsung di halaman penjual.</p>
+      <div class="hero-actions">
+        <a class="hero-primary" href="#produk">Lihat daftar produk <span aria-hidden="true">↓</span></a>
+        <a class="hero-secondary" href="/blog/">Baca cerita Bogor <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="hero-proof" aria-label="Informasi sebelum membeli">
+    <div class="proof-item">
+      <span class="proof-index" aria-hidden="true">01</span>
+      <div><h2>Pilihan produk</h2><p>Lapis talas, paket kue, dan camilan dalam satu katalog.</p></div>
+    </div>
+    <div class="proof-item">
+      <span class="proof-index" aria-hidden="true">02</span>
+      <div><h2>Cek detail toko</h2><p>Harga dan stok dapat berubah; pastikan sebelum memesan.</p></div>
+    </div>
+    <div class="proof-item">
+      <span class="proof-index" aria-hidden="true">03</span>
+      <div><h2>Afiliasi transparan</h2><p>Kami dapat menerima komisi tanpa menagih biaya tambahan.</p></div>
+    </div>
+  </section>
+
+  {brands.length > 0 && (
+    <section class="brand-section" aria-labelledby="brand-title" aria-roledescription="carousel" data-brand-slider>
+      <div class="brand-section-heading">
+        <div><h2 class="brand-heading" id="brand-title">Brand Lokal Bogor</h2></div>
+        {brandSlides.length > 1 && (
+          <div class="brand-controls" aria-label="Navigasi slide brand">
+            <span class="brand-status" data-brand-status aria-live="polite">01 / {String(brandSlides.length).padStart(2, '0')}</span>
+            <button class="brand-arrow" type="button" data-brand-prev aria-label="Slide brand sebelumnya">‹</button>
+            <button class="brand-arrow" type="button" data-brand-next aria-label="Slide brand berikutnya">›</button>
+          </div>
+        )}
+      </div>
+      <div class="brand-viewport">
+        {brandSlides.map((slide, slideIndex) => (
+          <div
+            class="brand-slide"
+            data-brand-slide
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`Slide ${slideIndex + 1} dari ${brandSlides.length}`}
+            hidden={slideIndex !== 0}
+          >
+            <ul class="brand-track">
+              {slide.map((brand) => (
+                <li class="brand-item">
+                  <a class="brand-card" href={`/brand/${brand.slug}/`}>
+                    <span class="brand-logo-placeholder" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <rect x="5" y="5" width="38" height="38" rx="8" stroke="currentColor" stroke-width="1.8" />
+                        <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.8" />
+                        <path d="m10 35 10-10 7 7 5-5 6 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <strong class="brand-card-name">{brand.nama}</strong>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {brandSlides.length > 1 && (
+        <div class="brand-indicators" role="group" aria-label="Pilih slide brand">
+          {brandSlides.map((_, i) => (
+            <button
+              class="brand-indicator"
+              type="button"
+              data-brand-indicator
+              data-slide-index={i}
+              aria-label={`Tampilkan slide ${i + 1}`}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            ></button>
+          ))}
+        </div>
+      )}
+    </section>
+  )}
+
+  {kategori.length > 0 && (
+    <nav class="category-section" aria-label="Kategori oleh-oleh">
+      <h2 class="category-heading">Kategori Produk Lokal Bogor</h2>
+      <div class="category-list">
+        {kategori.map((k) => {
+          const label = namaKategori[k] ?? k.replaceAll('-', ' ');
+          return (
+            <a class="category-link" href={`/kategori/${k}/`} aria-label={`Kategori ${label}`} title={label}>
+              <span class="category-icon" aria-hidden="true">
+                {k === 'kue-dan-roti' && (
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M7 34h34l-4 7H11l-4-7Z" />
+                    <path d="m11 34 7-16h12l7 16M18 18c0-3 2-5 6-5s6 2 6 5M10 44h28" />
+                  </svg>
+                )}
+                {k === 'camilan' && (
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M15 7h18l-2 5 5 29H12l5-29-2-5Z" />
+                    <path d="m17 13 3-6m11 6-3-6M18 27l6-5 6 5-6 7-6-7Z" />
+                  </svg>
+                )}
+                {k === 'minuman' && (
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M14 17h22l-3 25H17l-3-25ZM18 17l-2-7h14l5 7M28 10l5-5" />
+                    <path d="M19 27h12" />
+                  </svg>
+                )}
+                {k === 'tahan-lama' && (
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M14 10h20l-2 5 4 25H12l4-25-2-5ZM16 15h16M18 25h12" />
+                    <path d="M19 7h10" />
+                  </svg>
+                )}
+              </span>
+              <span class="category-name">{label}</span>
+            </a>
+          );
+        })}
+      </div>
+    </nav>
+  )}
+
+  <section class="product-section" id="produk" aria-labelledby="product-title">
+    <div class="section-heading">
+      <div><h2 class="product-heading" id="product-title">Produk Lokal Bogor</h2></div>
+      <span class="product-count">{produk.length} pilihan</span>
+    </div>
+    {produk.length > 0 ? (
+      <ul class="product-grid">{produk.map((p) => <KartuProduk p={p} />)}</ul>
+    ) : (
+      <div class="empty-state"><p class="empty-label">Etalase sedang kosong</p><p>Belum ada produk yang ditampilkan. Silakan mampir lagi nanti.</p></div>
+    )}
+  </section>
+</Base>
+
+<script>
+  const slider = document.querySelector<HTMLElement>('[data-brand-slider]');
+  if (slider) {
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>('[data-brand-slide]'));
+    const indicators = Array.from(slider.querySelectorAll<HTMLButtonElement>('[data-brand-indicator]'));
+    const previous = slider.querySelector<HTMLButtonElement>('[data-brand-prev]');
+    const next = slider.querySelector<HTMLButtonElement>('[data-brand-next]');
+    const status = slider.querySelector<HTMLElement>('[data-brand-status]');
+
+    if (slides.length > 1 && previous && next) {
+      let activeIndex = 0;
+      const showSlide = (index: number) => {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => { slide.hidden = i !== activeIndex; });
+        indicators.forEach((indicator, i) => {
+          indicator.setAttribute('aria-pressed', String(i === activeIndex));
+        });
+        if (status) status.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      };
+
+      previous.addEventListener('click', () => showSlide(activeIndex - 1));
+      next.addEventListener('click', () => showSlide(activeIndex + 1));
+      indicators.forEach((indicator, i) => {
+        indicator.addEventListener('click', () => showSlide(i));
+      });
+    }
+  }
+</script>
+
+<style>
+  .hero { position: relative; isolation: isolate; padding: 3.5rem 0 4.25rem; background: var(--green); color: var(--surface); text-align: center; box-shadow: 0 0 0 100vmax var(--green); clip-path: inset(0 -100vmax); }
+  .hero-copy { max-width: 850px; margin: 0 auto; }
+  .hero .eyebrow { display: inline-block; margin: 0 0 1.2rem; padding: .38rem .9rem; border: 1px solid #ffffff40; border-radius: 99px; background: #ffffff12; color: #f0d8c8; font-size: .72rem; font-weight: 650; letter-spacing: .025em; }
+  .eyebrow span { padding: 0 .25rem; color: var(--muted); }
+  h1 { max-width: 850px; margin: 0 auto; color: var(--surface); font-family: inherit; font-size: clamp(2.45rem, 5.2vw, 4.35rem); font-weight: 760; letter-spacing: -.055em; line-height: 1.08; }
+  .hero-intro { max-width: 710px; margin: 1.15rem auto 1.75rem; color: #e7e4dc; font-size: 1rem; line-height: 1.7; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+  .hero-primary, .hero-secondary { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: .55rem; padding: .7rem 1.15rem; border: 1px solid transparent; border-radius: .55rem; font-size: .82rem; font-weight: 700; text-decoration: none; transition: background-color .18s ease, border-color .18s ease, transform .18s ease; }
+  .hero-primary { background: var(--brick); color: var(--surface); }
+  .hero-primary:hover { background: var(--green-dark); }
+  .hero-secondary { border-color: #ffffff55; color: var(--surface); }
+  .hero-secondary:hover { background: #ffffff12; border-color: #ffffffa0; }
+  .hero-primary:hover, .hero-secondary:hover { transform: translateY(-1px); }
+  .hero-proof { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 1120px; margin: -1.55rem auto 0; padding: 1.2rem 1.5rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--card-shadow); }
+  .proof-item { display: flex; align-items: flex-start; gap: .8rem; min-width: 0; }
+  .proof-item + .proof-item { padding-left: 1.2rem; border-left: 1px solid var(--line); }
+  .proof-index { flex: 0 0 auto; padding-top: .1rem; color: var(--brick); font-family: Georgia, "Times New Roman", serif; font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .proof-item h2 { margin: 0 0 .2rem; color: var(--green-dark); font-family: inherit; font-size: .84rem; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+  .proof-item p { margin: 0; color: #625e55; font-size: .73rem; line-height: 1.5; }
+  .brand-section { padding: 2.6rem 0 1.3rem; }
+  .brand-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .brand-heading, .category-heading, .product-heading { color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; font-weight: 500; letter-spacing: -.025em; }
+  .brand-heading { margin: 0; }
+  .brand-controls { display: flex; flex: 0 0 auto; align-items: center; gap: .45rem; }
+  .brand-status { min-width: 3.2rem; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; text-align: center; }
+  .brand-arrow { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--green-dark); cursor: pointer; font: inherit; font-size: 1.35rem; line-height: 1; }
+  .brand-arrow:hover { border-color: var(--green); background: var(--green); color: var(--surface); }
+  .brand-viewport { min-width: 0; }
+  .brand-slide[hidden] { display: none; }
+  .brand-track { display: flex; flex-wrap: wrap; gap: .9rem; margin: 0; padding: .2rem .1rem; list-style: none; }
+  .brand-item { flex: 0 0 var(--icon-card-size); min-width: 0; }
+  .brand-card { display: grid; width: 100%; min-height: 110px; justify-items: center; align-content: center; gap: .55rem; padding: .75rem .5rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); color: var(--green-dark); text-align: center; text-decoration: none; box-shadow: var(--card-shadow); transition: border-color .18s ease, color .18s ease, transform .18s ease; }
+  .brand-card:hover { transform: translateY(-2px); border-color: var(--brick); color: var(--brick); }
+  .brand-logo-placeholder { display: grid; width: var(--icon-size); height: var(--icon-size); place-items: center; color: var(--green); }
+  .brand-logo-placeholder svg { width: 46px; height: 46px; }
+  .brand-card-name, .category-name { font-size: .78rem; font-weight: 650; line-height: 1.2; text-align: center; }
+  .brand-indicators { display: flex; justify-content: center; gap: .2rem; margin-top: .35rem; }
+  .brand-indicator { display: grid; width: 40px; height: 40px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .brand-indicator::before { width: 8px; height: 8px; border-radius: 99px; background: var(--line); content: ""; transition: width .18s ease, background-color .18s ease; }
+  .brand-indicator[aria-pressed="true"]::before { width: 22px; background: var(--brick); }
+  .brand-arrow:focus-visible, .brand-indicator:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }
+  .category-section { padding: 1.3rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .category-heading { margin: 0 0 .8rem; }
+  .category-list { display: flex; flex-wrap: wrap; gap: .9rem; }
+  .category-link { display: grid; flex: 0 0 var(--icon-card-size); min-height: 110px; place-items: center; gap: .55rem; padding: .75rem .5rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); color: var(--green-dark); text-decoration: none; box-shadow: var(--card-shadow); transition: border-color .18s ease, color .18s ease, transform .18s ease; }
+  .category-icon { display: grid; width: var(--icon-size); height: var(--icon-size); place-items: center; color: var(--green); }
+  .category-icon svg { width: 46px; height: 46px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .category-name { width: auto; height: auto; overflow: visible; }
+  .category-link:hover { transform: translateY(-2px); border-color: var(--brick); color: var(--brick); }
+  .product-section { padding: 4rem 0 5rem; scroll-margin-top: 2rem; }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.3rem; }
+  .section-heading .eyebrow { margin-bottom: .4rem; }
+  h2 { margin: 0; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.15; }
+  .product-count { flex: 0 0 auto; color: var(--muted); font-size: .75rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+  .empty-state { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); }
+  .empty-state p { margin: 0; font-size: .9rem; }
+  .empty-state .empty-label { margin-bottom: .3rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; }
+  @media (max-width: 850px) {
+    .hero { padding: 3rem 0 3.7rem; }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 2.7rem 0 3rem; }
+    .hero .eyebrow { margin-bottom: 1rem; font-size: .67rem; }
+    h1 { font-size: clamp(2.3rem, 9.5vw, 3.35rem); }
+    .hero-intro { margin: 1rem auto 1.4rem; font-size: .9rem; }
+    .hero-actions { flex-direction: column; align-items: stretch; max-width: 330px; margin: 0 auto; }
+    .hero-primary, .hero-secondary { width: 100%; }
+    .hero-proof { grid-template-columns: 1fr; gap: 0; margin-top: -1rem; padding: .35rem 1rem; }
+    .proof-item { padding: .85rem 0; }
+    .proof-item + .proof-item { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
+    .product-section { padding: 3rem 0 3.5rem; }
+    .product-grid { grid-template-columns: 1fr; gap: .7rem; }
+    .section-heading { align-items: flex-start; }
+  }
+  @media (max-width: 360px) {
+    .section-heading { flex-wrap: wrap; }
+  }
+</style>

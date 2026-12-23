@@ -1,0 +1,44 @@
+---
+import KartuProduk from '../../components/KartuProduk.astro';
+import Base from '../../layouts/Base.astro';
+import { semuaProduk } from '../../data';
+export async function getStaticPaths() {
+  const produk = await semuaProduk();
+  return [...new Set(produk.map((p) => p.data.kategori))].map((kategori) => ({
+    params: { kategori }, props: { daftar: produk.filter((p) => p.data.kategori === kategori) },
+  }));
+}
+const { daftar } = Astro.props;
+const namaKategori: Record<string, string> = {
+  'kue-dan-roti': 'Kue & Roti',
+  camilan: 'Camilan',
+  minuman: 'Minuman',
+  'tahan-lama': 'Tahan Lama',
+};
+const nama = namaKategori[Astro.params.kategori!] ?? Astro.params.kategori!.replaceAll('-', ' ');
+---
+<Base title={`Kategori ${nama}`} description={`Daftar oleh-oleh khas Bogor kategori ${nama}.`}>
+  <section class="category-hero">
+    <h1>{nama}</h1>
+  </section>
+  <section class="category-page">
+    <a class="back-link" href="/">← Kembali ke beranda</a>
+    <p class="result-count">{daftar.length} pilihan dalam kategori ini</p>
+    <ul class="product-grid">{daftar.map((p) => <KartuProduk p={p} />)}</ul>
+  </section>
+</Base>
+<style>
+  .category-hero { position: relative; isolation: isolate; display: grid; min-height: 250px; place-items: center; padding: 3.5rem 0; background: var(--green); color: var(--surface); text-align: center; box-shadow: 0 0 0 100vmax var(--green); clip-path: inset(0 -100vmax); }
+  .category-hero h1 { max-width: 850px; margin: 0 auto; color: var(--surface); font-family: inherit; font-size: clamp(2.45rem, 5.2vw, 4.35rem); font-weight: 760; letter-spacing: -.055em; line-height: 1.08; }
+  .category-page { padding: 2rem 0 5rem; }
+  .back-link { color: var(--muted); font-size: .75rem; text-decoration: none; }
+  .back-link:hover { color: var(--brick); }
+  .result-count { margin: 1.2rem 0 1.5rem; color: var(--muted); font-size: .82rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+  @media (max-width: 850px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    .category-hero { min-height: 200px; padding: 3rem 0; }
+    .category-hero h1 { font-size: clamp(2.3rem, 9.5vw, 3.35rem); }
+    .product-grid { grid-template-columns: 1fr; gap: .7rem; }
+  }
+</style>

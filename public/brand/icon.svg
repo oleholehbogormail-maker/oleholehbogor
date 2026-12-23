@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Ikon kujang oleholehbogor.com</title>
+  <circle cx="48" cy="48" r="46" fill="#21372c"/>
+  <circle cx="48" cy="48" r="44.5" fill="none" stroke="#a64d32" stroke-width="1.5"/>
+  <path d="M48 12c-3 10-10 17-17 25-7 8-8 18 0 25 4 3 8 4 13 4h8c9-2 16-8 16-17 0-8-6-15-11-22-4-5-5-10-5-15-3 3-5 7-6 12 1-5 2-9 2-12Z" fill="#f5f1e8"/>
+  <path d="M48 27c-2 9-9 14-14 21-4 6-1 12 6 15" fill="none" stroke="#21372c" stroke-linecap="round" stroke-width="3"/>
+  <path d="M44 63h8v17h4v5H40v-5h4z" fill="#a64d32"/>
+  <path d="M20 31c0 3-3 6-3 8a3 3 0 0 0 6 0c0-2-3-5-3-8Zm56 4c0 3-3 6-3 8a3 3 0 0 0 6 0c0-2-3-5-3-8Z" fill="#d3b99e"/>
+</svg>

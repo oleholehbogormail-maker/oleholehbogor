@@ -1,0 +1,108 @@
+---
+import SEO from '../components/SEO.astro';
+const props = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/brand/icon.svg" />
+    <SEO {...props} />
+  </head>
+  <body>
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="oleholehbogor.com - Beranda">
+          <img class="brand-logo" src="/brand/logo.svg" alt="oleholehbogor.com" width="258" height="46" />
+          <span class="brand-tagline">Oleh Bogor, untuk Indonesia</span>
+        </a>
+        <nav aria-label="Navigasi utama">
+          <a class="nav-link" href="/">Beranda</a>
+          <a class="nav-link" href="/blog/">Cerita Bogor</a>
+          <a class="nav-cta" href="/#produk">Jelajahi produk <span aria-hidden="true">→</span></a>
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="site-footer">
+        <div class="footer-main">
+          <div class="footer-about">
+            <a class="footer-brand" href="/" aria-label="oleholehbogor.com - Beranda">
+              <img src="/brand/logo.svg" alt="oleholehbogor.com" width="258" height="46" />
+            </a>
+          </div>
+          <section class="footer-affiliate">
+            <p><strong>oleholehbogor.com</strong> adalah website afiliasi independen dan tidak mewakili brand atau penjual mana pun. Untuk komplain produk atau pesanan, hubungi penjual langsung melalui Shopee.</p>
+            <p>Kami dapat menerima komisi jika Anda membeli melalui tautan afiliasi. Klik tautan tidak dikenai biaya; komisi bukan biaya tambahan yang ditagihkan oleh website ini.</p>
+          </section>
+        </div>
+        <div class="footer-bottom">
+          <p>© {new Date().getFullYear()} olehholehbogor.com · Dibuat dengan cinta di Bogor</p>
+          <a class="footer-terms" href="/syarat-ketentuan/">Baca Syarat &amp; Ketentuan <span aria-hidden="true">↗</span></a>
+        </div>
+      </footer>
+  </body>
+</html>
+<style is:global>
+    :root { color-scheme: light; --green: #304b3d; --green-dark: #21372c; --brick: #a64d32; --ink: #302f2a; --muted: #77736a; --line: #ded8cc; --surface: #fffdf8; --paper: #f5f1e8; --card-radius: .65rem; --card-shadow: 0 3px 8px #17181218; --icon-card-size: 104px; --icon-size: 48px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--paper); }
+    body { max-width: 1240px; min-height: 100vh; margin: auto; padding: 0 clamp(1.1rem, 4vw, 3rem); color: var(--ink); background: var(--paper); font: 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    img, video { display: block; max-width: 100%; height: auto; }
+    a { color: var(--green); }
+    a:focus-visible { outline: 2px solid var(--brick); outline-offset: 4px; }
+    main .back-link { display: inline-flex; min-height: 44px; align-items: center; }
+    .site-header { position: relative; z-index: 3; display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; flex-direction: column; align-items: flex-start; color: var(--green-dark); text-decoration: none; }
+    .brand-logo { width: clamp(210px, 23vw, 258px); height: auto; }
+    .brand-tagline { display: block; margin: .05rem 0 0 clamp(40px, 4.5vw, 50px); color: var(--muted); font-size: .62rem; letter-spacing: .025em; }
+    .site-header nav { display: flex; align-items: center; gap: 1.7rem; }
+    .nav-link { color: #5f5b52; font-size: .82rem; font-weight: 550; text-decoration: none; }
+    .nav-link:hover { color: var(--brick); }
+    .nav-cta { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 0; border-bottom: 1px solid var(--brick); color: var(--brick); font-size: .8rem; font-weight: 650; text-decoration: none; }
+    .nav-cta:hover { color: var(--green-dark); border-color: var(--green-dark); }
+    main { min-height: 55vh; }
+    footer.site-footer { position: relative; isolation: isolate; margin-top: 2.5rem; padding: 2.5rem 0 1.25rem; background: var(--green-dark); color: var(--paper); box-shadow: 0 0 0 100vmax var(--green-dark); clip-path: inset(0 -100vmax); }
+    .footer-main { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem, 5vw, 4rem); }
+    .footer-about { max-width: 520px; padding-top: .25rem; }
+    .footer-brand { display: inline-flex; max-width: 100%; padding: .4rem .55rem; border-radius: var(--card-radius); background: var(--paper); }
+    .footer-brand img { width: 220px; height: auto; }
+    footer p { margin: 0; color: #ded8cc; font-size: .8rem; line-height: 1.65; }
+    .footer-affiliate { padding: 1.1rem 1.25rem; border: 1px solid #ffffff30; border-radius: var(--card-radius); background: #ffffff08; }
+    .footer-affiliate strong { font-size: .9rem; font-weight: 850; }
+    .footer-affiliate h2 { margin: 0 0 .45rem; color: #d3b99e; font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-affiliate p + p { margin-top: .55rem; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding-top: .8rem; border-top: 1px solid #ffffff24; }
+    .footer-bottom > p { color: #aaa69d; font-size: .72rem; }
+    .footer-terms { display: inline-flex; min-height: 44px; align-items: center; gap: .45rem; color: #e4cbb8; font-size: .76rem; font-weight: 650; text-decoration: none; }
+    .footer-terms:hover { color: var(--surface); }
+    footer a:focus-visible { outline-color: var(--surface); }
+    main > h1, .page-heading h1 { margin: 3rem 0 1.5rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
+    .article-content { max-width: 700px; margin: 0 auto 5rem; }
+    .article-content h1 { margin: 2.5rem 0 1.2rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
+    .article-content h2, .article-content h3 { margin: 2rem 0 .65rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.2; }
+    .article-content p, .article-content li { color: #555148; font-size: 1.02rem; }
+    .article-content p { margin: 0 0 1.15rem; }
+    .article-content a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    @media (max-width: 600px) {
+      body { padding: 0 1rem; }
+      .site-header { min-height: 0; flex-direction: column; align-items: stretch; gap: .35rem; padding: .7rem 0 .45rem; }
+      .site-header nav { width: 100%; justify-content: space-between; gap: .4rem; }
+      .nav-link, .nav-cta { display: inline-flex; min-height: 42px; align-items: center; }
+      .nav-link { font-size: .75rem; }
+      .nav-cta { gap: .3rem; padding: .35rem 0; font-size: .7rem; }
+      .brand-logo { width: 205px; }
+      .brand-tagline { font-size: .58rem; }
+      footer.site-footer { margin-top: 2rem; padding-top: 1.8rem; }
+      .footer-main { grid-template-columns: 1fr; gap: 1.2rem; }
+      .footer-affiliate { padding: 1rem; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; gap: .25rem; margin-top: 1rem; }
+    }
+    @media (max-width: 390px) {
+      .site-header nav { gap: .3rem; }
+      .nav-link { font-size: .7rem; }
+      .nav-cta { font-size: .66rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+</style>
