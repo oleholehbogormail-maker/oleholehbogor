@@ -11,12 +11,17 @@ const props = Astro.props;
     <SEO {...props} />
   </head>
   <body>
-      <header class="site-header">
+      <header class="site-header" data-site-header>
         <a class="brand" href="/" aria-label="oleholehbogor.com - Beranda">
           <img class="brand-logo" src="/brand/logo.svg" alt="oleholehbogor.com" width="258" height="46" />
           <span class="brand-tagline">Oleh Bogor, untuk Indonesia</span>
         </a>
-        <nav aria-label="Navigasi utama">
+        <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+        <nav id="primary-navigation" aria-label="Navigasi utama" data-primary-navigation>
           <a class="nav-link" href="/">Beranda</a>
           <a class="nav-link" href="/blog/">Cerita Bogor</a>
           <a class="nav-cta" href="/#produk">Jelajahi produk <span aria-hidden="true">→</span></a>
@@ -42,6 +47,34 @@ const props = Astro.props;
       </footer>
   </body>
 </html>
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const navigation = header?.querySelector<HTMLElement>('[data-primary-navigation]');
+
+  if (header && toggle && navigation) {
+    const setMenuOpen = (open: boolean) => {
+      header.dataset.navOpen = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    };
+
+    toggle.addEventListener('click', () => {
+      setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    navigation.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
 <style is:global>
     :root { color-scheme: light; --green: #304b3d; --green-dark: #21372c; --brick: #a64d32; --ink: #302f2a; --muted: #77736a; --line: #ded8cc; --surface: #fffdf8; --paper: #f5f1e8; --card-radius: .65rem; --card-shadow: 0 3px 8px #17181218; --icon-card-size: 104px; --icon-size: 48px; }
     * { box-sizing: border-box; }
@@ -56,6 +89,7 @@ const props = Astro.props;
     .brand-logo { width: clamp(210px, 23vw, 258px); height: auto; }
     .brand-tagline { display: block; margin: .05rem 0 0 clamp(40px, 4.5vw, 50px); color: var(--muted); font-size: .62rem; letter-spacing: .025em; }
     .site-header nav { display: flex; align-items: center; gap: 1.7rem; }
+    .nav-toggle { display: none; }
     .nav-link { color: #5f5b52; font-size: .82rem; font-weight: 550; text-decoration: none; }
     .nav-link:hover { color: var(--brick); }
     .nav-cta { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 0; border-bottom: 1px solid var(--brick); color: var(--brick); font-size: .8rem; font-weight: 650; text-decoration: none; }
@@ -85,10 +119,16 @@ const props = Astro.props;
     .article-content a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     @media (max-width: 600px) {
       body { padding: 0 1rem; }
-      .site-header { min-height: 0; flex-direction: column; align-items: stretch; gap: .35rem; padding: .7rem 0 .45rem; }
-      .site-header nav { width: 100%; justify-content: space-between; gap: .4rem; }
+      .site-header { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0; padding: .7rem 0 .45rem; }
+      .nav-toggle { display: flex; width: 44px; height: 44px; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); cursor: pointer; }
+      .nav-toggle span { width: 19px; height: 2px; border-radius: 2px; background: var(--green-dark); transition: transform .18s ease, opacity .18s ease; }
+      .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
+      .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
+      .site-header nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: .2rem; margin-top: .65rem; padding-top: .55rem; border-top: 1px solid var(--line); }
+      .site-header[data-nav-open="true"] nav { display: flex; }
       .nav-link, .nav-cta { display: inline-flex; min-height: 42px; align-items: center; }
-      .nav-link { font-size: .75rem; }
+      .nav-link, .nav-cta { width: 100%; justify-content: flex-start; font-size: .75rem; }
       .nav-cta { gap: .3rem; padding: .35rem 0; font-size: .7rem; }
       .brand-logo { width: 205px; }
       .brand-tagline { font-size: .58rem; }
