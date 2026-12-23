@@ -1,6 +1,6 @@
 ---
 nama: "Paket Triple D"
-brand: "Lapis Sangkuriang"
+brand: "Sangkuriang"
 deskripsi: "Paket isi tiga: Original, Brownies, dan Full Talas."
 kategori: kue-dan-roti
 harga: 165000

@@ -1,4 +1,4 @@
-# Panduan gaya artikel olehholehbogor.com
+# Panduan gaya artikel oleholehbogor.com
 
 Gunakan pola ini agar artikel terasa konsisten, bermanfaat, dan transparan:
 

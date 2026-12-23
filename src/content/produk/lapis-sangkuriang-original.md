@@ -1,6 +1,6 @@
 ---
 nama: "Lapis Sangkuriang Original 500 g"
-brand: "Lapis Sangkuriang"
+brand: "Sangkuriang"
 deskripsi: "Lapis Bogor Sangkuriang rasa original, kemasan reguler 500 g."
 kategori: kue-dan-roti
 harga: 55000

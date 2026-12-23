@@ -1,6 +1,6 @@
 ---
 nama: "Lapis Sangkuriang Chocovila Oreo"
-brand: "Lapis Sangkuriang"
+brand: "Sangkuriang"
 deskripsi: "Lapis Sangkuriang Chocovila Oreo, 500 g."
 kategori: kue-dan-roti
 harga: 55000

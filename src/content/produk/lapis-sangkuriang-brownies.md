@@ -1,6 +1,6 @@
 ---
 nama: "Lapis Sangkuriang Brownies"
-brand: "Lapis Sangkuriang"
+brand: "Sangkuriang"
 deskripsi: "Lapis Sangkuriang Brownies, 550 g."
 kategori: kue-dan-roti
 harga: 55000

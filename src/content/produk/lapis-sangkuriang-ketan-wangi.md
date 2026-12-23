@@ -1,6 +1,6 @@
 ---
 nama: "Lapis Sangkuriang Ketan Wangi"
-brand: "Lapis Sangkuriang"
+brand: "Sangkuriang"
 deskripsi: "Lapis Sangkuriang Ketan Wangi, 500 g."
 kategori: kue-dan-roti
 harga: 55000

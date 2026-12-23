@@ -3,7 +3,6 @@ import csv, sys, re, json, datetime, pathlib
 # ID: (slug, deskripsi, kategori, halaman_detail)
 PILIH = {
  '5427734641': ('lapis-sangkuriang-original','Lapis Bogor Sangkuriang Original, kemasan reguler 500 g.','kue-dan-roti',True),
- '22420022574': ('lapis-talas-haturnuhun','Lapis talas Bogor merek Haturnuhun.','kue-dan-roti',True),
  '24475910161': ('lapis-talas-keju-golden-france','Lapis talas keju Golden France, 470 g.','kue-dan-roti',True),
  '25958036756': ('paket-triple-d','Paket isi tiga: Original, Brownies, dan Full Talas.','kue-dan-roti',True),
  '27456679133': ('rengginang-dores','Rengginang Dores Snacks, isi 30 keping.','camilan',True),

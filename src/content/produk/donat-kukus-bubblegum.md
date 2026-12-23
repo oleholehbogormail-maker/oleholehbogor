@@ -1,6 +1,6 @@
 ---
 nama: "Donat Kukus Bubblegum"
-brand: "Lapis Sangkuriang"
+brand: "Sangkuriang"
 deskripsi: "Donat kukus rasa bubblegum, isi 8."
 kategori: kue-dan-roti
 harga: 48000

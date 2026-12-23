@@ -1,6 +1,6 @@
 ---
 nama: "Lapis Sangkuriang Full Talas"
-brand: "Lapis Sangkuriang"
+brand: "Sangkuriang"
 deskripsi: "Lapis Sangkuriang Full Talas, 550 g."
 kategori: kue-dan-roti
 harga: 55000

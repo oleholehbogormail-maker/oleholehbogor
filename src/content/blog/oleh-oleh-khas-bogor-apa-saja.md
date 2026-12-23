@@ -15,7 +15,7 @@ Daftar di bawah merujuk pada produk yang saat ini tercantum di katalog kami—bu
 
 Lapis talas bisa menjadi pilihan jika penerima menyukai kue untuk disajikan bersama keluarga. Di katalog, ada beberapa varian Lapis Sangkuriang, antara lain Original 500 g, Ketan Wangi 500 g, Full Talas 550 g, Brownies 550 g, Chocovila Oreo 500 g, dan Blackforest Mini 250 g.
 
-Ada pula pilihan dari brand lain, seperti Lapis Talas Keju Golden France 470 g dan Lapis Talas Haturnuhun. Ukuran dan ketersediaan dapat berbeda; cek kembali informasi pada halaman penjual sebelum memesan. [Lihat varian dari brand Lapis Sangkuriang](/brand/lapis-sangkuriang/).
+Ada pula pilihan dari brand lain, seperti Lapis Talas Keju Golden France 470 g. Ukuran dan ketersediaan dapat berbeda; cek kembali informasi pada halaman penjual sebelum memesan. [Lihat varian dari brand Sangkuriang](/brand/sangkuriang/).
 
 ## Paket kue untuk dibagikan
 

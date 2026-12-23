@@ -1,6 +1,6 @@
 ---
 nama: "Lapis Sangkuriang Blackforest Mini"
-brand: "Lapis Sangkuriang"
+brand: "Sangkuriang"
 deskripsi: "Lapis Sangkuriang Blackforest ukuran mini, 250 g."
 kategori: kue-dan-roti
 harga: 32000

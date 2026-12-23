@@ -1,6 +1,6 @@
 ---
 nama: "Paket Double A"
-brand: "Lapis Sangkuriang"
+brand: "Sangkuriang"
 deskripsi: "Paket isi dua: Original dan Blackforest."
 kategori: kue-dan-roti
 harga: 110000

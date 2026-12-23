@@ -75,12 +75,20 @@ const namaKategori: Record<string, string> = {
               {slide.map((brand) => (
                 <li class="brand-item">
                   <a class="brand-card" href={`/brand/${brand.slug}/`}>
-                    <span class="brand-logo-placeholder" aria-hidden="true">
-                      <svg viewBox="0 0 48 48" fill="none">
-                        <rect x="5" y="5" width="38" height="38" rx="8" stroke="currentColor" stroke-width="1.8" />
-                        <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.8" />
-                        <path d="m10 35 10-10 7 7 5-5 6 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
+                    <span class={brand.slug === 'dores-snacks' ? 'brand-logo-placeholder brand-logo-placeholder--dores' : brand.slug === 'sangkuriang' ? 'brand-logo-placeholder brand-logo-placeholder--sangkuriang' : brand.slug === 'golden-france' ? 'brand-logo-placeholder brand-logo-placeholder--golden' : 'brand-logo-placeholder'} aria-hidden="true">
+                      {brand.slug === 'dores-snacks' ? (
+                        <img class="brand-logo-dores" src="/brand/dores-snacks.png" alt="" width="84" height="22" />
+                      ) : brand.slug === 'sangkuriang' ? (
+                        <img class="brand-logo-sangkuriang" src="/brand/lapis-sangkuriang.png" alt="" width="56" height="56" />
+                      ) : brand.slug === 'golden-france' ? (
+                        <img class="brand-logo-golden" src="/brand/golden-france.png" alt="" width="56" height="56" />
+                      ) : (
+                        <svg viewBox="0 0 48 48" fill="none">
+                          <rect x="5" y="5" width="38" height="38" rx="8" stroke="currentColor" stroke-width="1.8" />
+                          <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.8" />
+                          <path d="m10 35 10-10 7 7 5-5 6 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      )}
                     </span>
                     <strong class="brand-card-name">{brand.nama}</strong>
                   </a>
@@ -226,6 +234,12 @@ const namaKategori: Record<string, string> = {
   .brand-card:hover { transform: translateY(-2px); border-color: var(--brick); color: var(--brick); }
   .brand-logo-placeholder { display: grid; width: var(--icon-size); height: var(--icon-size); place-items: center; color: var(--green); }
   .brand-logo-placeholder svg { width: 46px; height: 46px; }
+  .brand-logo-placeholder--dores { width: 84px; }
+  .brand-logo-placeholder--sangkuriang { width: 56px; height: 56px; }
+  .brand-logo-placeholder--golden { width: 56px; height: 56px; overflow: hidden; border-radius: .25rem; }
+  .brand-logo-dores { width: 84px; height: 22px; object-fit: cover; mix-blend-mode: multiply; }
+  .brand-logo-sangkuriang { width: 56px; height: 56px; object-fit: contain; mix-blend-mode: multiply; }
+  .brand-logo-golden { width: 56px; height: 56px; object-fit: cover; }
   .brand-card-name, .category-name { font-size: .78rem; font-weight: 650; line-height: 1.2; text-align: center; }
   .brand-indicators { display: flex; justify-content: center; gap: .2rem; margin-top: .35rem; }
   .brand-indicator { display: grid; width: 40px; height: 40px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
