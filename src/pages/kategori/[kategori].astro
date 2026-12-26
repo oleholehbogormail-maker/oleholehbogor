@@ -15,9 +15,24 @@ const namaKategori: Record<string, string> = {
   minuman: 'Minuman',
   'tahan-lama': 'Tahan Lama',
 };
-const nama = namaKategori[Astro.params.kategori!] ?? Astro.params.kategori!.replaceAll('-', ' ');
+const slug = Astro.params.kategori!;
+const nama = namaKategori[slug] ?? slug.replaceAll('-', ' ');
+const metadata: Record<string, { title: string; description: string }> = {
+  'kue-dan-roti': {
+    title: 'Kue Oleh-Oleh Khas Bogor: Lapis Talas & Brownies',
+    description: 'Jelajahi kue oleh-oleh khas Bogor, dari lapis talas dan brownies hingga paket beberapa rasa. Lihat informasi katalog dan periksa harga terbaru di toko penjual.',
+  },
+  camilan: {
+    title: 'Camilan Oleh-Oleh Khas Bogor',
+    description: 'Temukan camilan oleh-oleh khas Bogor dalam katalog ini, termasuk rengginang Dores. Lihat informasi produk dan cek harga serta ketersediaan langsung di toko.',
+  },
+};
+const pageMetadata = metadata[slug] ?? {
+  title: `Oleh-Oleh Bogor: ${nama}`,
+  description: `Jelajahi pilihan ${nama} dalam katalog oleh-oleh Bogor, lihat info produk yang tersedia, dan periksa harga serta ketersediaan terbaru langsung pada toko penjual.`,
+};
 ---
-<Base title={`Kategori ${nama}`} description={`Daftar oleh-oleh khas Bogor kategori ${nama}.`}>
+<Base title={pageMetadata.title} description={pageMetadata.description}>
   <section class="category-hero">
     <h1>{nama}</h1>
   </section>

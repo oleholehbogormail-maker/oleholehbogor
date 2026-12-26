@@ -8,7 +8,15 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const d = item.data;
 const { Content } = await render(item);
-const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: d.judul, description: d.deskripsi, datePublished: d.tanggal.toISOString() };
+const articleUrl = new URL(`/blog/${item.id}/`, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.judul,
+  description: d.deskripsi,
+  datePublished: d.tanggal.toISOString().slice(0, 10),
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+};
 ---
 <Base title={d.judul} description={d.deskripsi} type="article" schema={schema}>
   <article class="article-content">

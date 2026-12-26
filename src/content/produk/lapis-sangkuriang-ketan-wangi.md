@@ -9,6 +9,6 @@ namaToko: "Lapis Bogor Sangkuriang Official Shop"
 gambar: /images/lapis-sangkuriang-ketan-wangi.png
 linkShopee: https://s.shopee.co.id/4LLvwbV5s4
 diperbarui: 2026-12-23
-detail: false
+detail: true
 draft: false
 ---

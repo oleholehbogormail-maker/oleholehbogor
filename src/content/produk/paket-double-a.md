@@ -9,6 +9,6 @@ namaToko: "Lapis Bogor Sangkuriang Official Shop"
 gambar: /images/paket-double-a.png
 linkShopee: https://s.shopee.co.id/2BHRMcdLGt
 diperbarui: 2026-12-23
-detail: false
+detail: true
 draft: false
 ---

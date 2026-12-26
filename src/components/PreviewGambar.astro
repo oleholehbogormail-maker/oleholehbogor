@@ -1,13 +1,14 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
-  src: string;
+  src: ImageMetadata;
   alt: string;
-  width: number;
-  height: number;
   variant?: 'card' | 'detail';
 }
 
-const { src, alt, width, height, variant = 'card' } = Astro.props as Props;
+const { src, alt, variant = 'card' } = Astro.props as Props;
 ---
 <div class={`image-preview image-preview--${variant}`}>
   <button
@@ -17,13 +18,13 @@ const { src, alt, width, height, variant = 'card' } = Astro.props as Props;
     aria-haspopup="dialog"
     data-preview-trigger
   >
-    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    <Image src={src} alt={alt} width={640} format="webp" loading="lazy" decoding="async" />
   </button>
   <dialog class="image-preview-dialog" aria-label={`Pratinjau ${alt}`} data-preview-dialog>
     <form method="dialog">
       <button class="image-preview-close" aria-label="Tutup pratinjau">×</button>
     </form>
-    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    <Image src={src} alt={alt} width={640} format="webp" loading="lazy" decoding="async" />
     <p>{alt}</p>
   </dialog>
 </div>

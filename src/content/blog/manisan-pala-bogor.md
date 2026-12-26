@@ -1,6 +1,6 @@
 ---
 judul: "Manisan Pala Bogor: Rasa, Penyimpanan, dan Cara Memilih"
-deskripsi: "Kenali manisan pala Bogor, bedanya jenis basah dan kering, cara memilih kemasan yang baik, serta cara menyimpannya."
+deskripsi: "Kenali manisan pala Bogor, bedanya jenis basah dan kering, cara memilih kemasan yang baik, serta cara menyimpannya sebelum dibawa pulang."
 tanggal: 2027-01-30
 draft: true
 ---

@@ -17,8 +17,10 @@ export async function getStaticPaths() {
 }
 
 const { brand, daftar } = Astro.props as { brand: string; daftar: Produk[] };
+const title = `Oleh-Oleh ${brand} di Bogor`;
+const description = `Lihat ${daftar.length} produk ${brand} di katalog oleholehbogor.com. Temukan nama, kategori, dan estimasi harga, lalu cek info terkini di halaman penjual.`;
 ---
-<Base title={`Produk ${brand}`} description={`Lihat semua produk brand ${brand} di katalog oleholehbogor.com.`}>
+<Base title={title} description={description}>
   <section class="brand-hero">
     <h1>{brand}</h1>
   </section>

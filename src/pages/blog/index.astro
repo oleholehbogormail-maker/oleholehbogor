@@ -2,8 +2,20 @@
 import Base from '../../layouts/Base.astro';
 import { semuaArtikel } from '../../data';
 const artikel = (await semuaArtikel()).sort((a, b) => +b.data.tanggal - +a.data.tanggal);
+const blogUrl = new URL('/blog/', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Blog Oleh-Oleh dan Cerita Bogor',
+  url: blogUrl,
+  inLanguage: 'id-ID',
+};
 ---
-<Base title="Cerita Bogor" description="Artikel dan tips memilih oleh-oleh khas Bogor.">
+<Base
+  title="Blog Oleh-Oleh dan Cerita Bogor"
+  description="Baca panduan memilih oleh-oleh, mengenal makanan khas Bogor, dan tips berkunjung. Periksa detail serta informasi terbaru produk langsung dari penjual."
+  schema={schema}
+>
   <section class="blog-hero" aria-labelledby="blog-title">
     <span class="blog-hero-icon" aria-hidden="true">
       <img src="/brand/icon.svg" alt="" width="60" height="60" />

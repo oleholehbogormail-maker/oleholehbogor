@@ -9,6 +9,6 @@ namaToko: "Lapis Bogor Sangkuriang Official Shop"
 gambar: /images/donat-kukus-bubblegum.png
 linkShopee: https://s.shopee.co.id/2VuHlEc4av
 diperbarui: 2026-12-23
-detail: false
+detail: true
 draft: false
 ---

@@ -1,22 +1,25 @@
 ---
 import { render } from 'astro:content';
 import PreviewGambar from '../../components/PreviewGambar.astro';
+import KartuProduk from '../../components/KartuProduk.astro';
 import Base from '../../layouts/Base.astro';
-import { formatHarga, semuaProduk } from '../../data';
+import { formatHarga, gambarProduk, semuaProduk } from '../../data';
 export async function getStaticPaths() {
-  return (await semuaProduk()).filter((p) => p.data.detail).map((item) => ({ params: { slug: item.id }, props: { item } }));
+  return (await semuaProduk()).filter((item) => item.data.detail).map((item) => ({ params: { slug: item.id }, props: { item } }));
 }
 const { item } = Astro.props;
 const d = item.data;
 const { Content } = await render(item);
+const produkLain = (await semuaProduk()).filter((produk) => produk.data.brand === d.brand && produk.id !== item.id);
+const description = `${d.deskripsi}${d.harga ? ` Estimasi harga ${formatHarga(d.harga)}.` : ''} Cek detail dan ketersediaan terkini langsung di halaman penjual Shopee.`;
 ---
-<Base title={d.nama} description={d.deskripsi}>
+<Base title={d.nama} description={description}>
   <article class="product-detail">
     <a class="back-link" href="/">← Kembali ke daftar</a>
     <p class="eyebrow">{d.kategori.replaceAll('-', ' ')} · Khas Bogor</p>
     <h1>{d.nama}</h1>
     <p class="dek">{d.deskripsi}</p>
-    {d.gambar && <PreviewGambar src={d.gambar} alt={d.nama} width={320} height={320} variant="detail" />}
+    {d.gambar && <PreviewGambar src={gambarProduk(d.gambar)} alt={d.nama} variant="detail" />}
     <div class="detail-body"><Content /></div>
     <dl class="facts">
       {d.harga && <div><dt>Estimasi harga</dt><dd>{formatHarga(d.harga)}<small class="price-note">Harga dapat berubah; cek di toko</small></dd></div>}
@@ -27,6 +30,12 @@ const { Content } = await render(item);
     </dl>
     <a class="beli" href={d.linkShopee} target="_blank" rel="sponsored nofollow noopener">Lihat produk di Shopee <span aria-hidden="true">↗</span></a>
   </article>
+  <section class="related-products" aria-labelledby="related-products-title">
+    <h2 id="related-products-title">Produk lain dari brand ini</h2>
+    {produkLain.length > 0 ? (
+      <ul class="product-grid">{produkLain.map((product) => <KartuProduk p={product} />)}</ul>
+    ) : <p>Belum ada produk lain dari brand ini.</p>}
+  </section>
 </Base>
 <style>
   .product-detail { max-width: 760px; margin: auto; padding: 2rem 0 5rem; }
@@ -43,5 +52,10 @@ const { Content } = await render(item);
   .price-note { display: block; margin-top: .2rem; color: var(--muted); font-size: .72rem; font-weight: 400; }
   .beli { display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; padding: .7rem 0; border-bottom: 1px solid var(--brick); color: var(--brick); font-size: .85rem; font-weight: 650; text-decoration: none; }
   .beli:hover { color: var(--green-dark); border-color: var(--green-dark); }
+  .related-products { padding: 0 0 4rem; }
+  .related-products h2 { margin-bottom: 1.2rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; font-weight: 500; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+  @media (max-width: 850px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .product-grid { grid-template-columns: 1fr; gap: .7rem; } }
   @media (max-width: 500px) { .facts div { grid-template-columns: 1fr; gap: .2rem; } }
 </style>

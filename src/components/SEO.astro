@@ -21,5 +21,8 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
 <meta property="og:url" content={url} />
 <meta property="og:type" content={type} />
 <meta property="og:locale" content="id_ID" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={`${title} | oleholehbogor.com`} />
+<meta name="twitter:description" content={description} />
 <script is:inline type="application/ld+json" set:html={json(breadcrumb)} />
 {schema && <script is:inline type="application/ld+json" set:html={json(schema)} />}

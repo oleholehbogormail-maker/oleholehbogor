@@ -1,4 +1,8 @@
 ---
+import { Image } from 'astro:assets';
+import doresSnacksLogo from '../assets/brand/dores-snacks.png';
+import goldenFranceLogo from '../assets/brand/golden-france.png';
+import lapisSangkuriangLogo from '../assets/brand/lapis-sangkuriang.png';
 import KartuProduk from '../components/KartuProduk.astro';
 import Base from '../layouts/Base.astro';
 import { brandSlug, semuaProduk } from '../data';
@@ -22,8 +26,31 @@ const namaKategori: Record<string, string> = {
   minuman: 'Minuman',
   'tahan-lama': 'Tahan Lama',
 };
+const siteUrl = new URL('/', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      name: 'oleholehbogor.com',
+      url: siteUrl,
+      inLanguage: 'id-ID',
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}#organization`,
+      name: 'oleholehbogor.com',
+      url: siteUrl,
+    },
+  ],
+};
 ---
-<Base title="Oleh-Oleh Khas Bogor" description="Daftar oleh-oleh khas Bogor, lengkap dengan informasi harga dan tautan ke toko penjual.">
+<Base
+  title="Oleh-Oleh Khas Bogor: Katalog Produk Lokal"
+  description="Jelajahi oleh-oleh khas Bogor dari brand lokal, mulai dari lapis talas hingga camilan. Baca informasi produk dan cek harga terbaru di halaman penjual."
+  schema={schema}
+>
   <section class="hero">
     <div class="hero-copy">
       <h1>Oleh Bogor, Untuk Indonesia</h1>
@@ -77,11 +104,11 @@ const namaKategori: Record<string, string> = {
                   <a class="brand-card" href={`/brand/${brand.slug}/`}>
                     <span class={brand.slug === 'dores-snacks' ? 'brand-logo-placeholder brand-logo-placeholder--dores' : brand.slug === 'sangkuriang' ? 'brand-logo-placeholder brand-logo-placeholder--sangkuriang' : brand.slug === 'golden-france' ? 'brand-logo-placeholder brand-logo-placeholder--golden' : 'brand-logo-placeholder'} aria-hidden="true">
                       {brand.slug === 'dores-snacks' ? (
-                        <img class="brand-logo-dores" src="/brand/dores-snacks.png" alt="" width="84" height="22" />
+                        <Image class="brand-logo-dores" src={doresSnacksLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
                       ) : brand.slug === 'sangkuriang' ? (
-                        <img class="brand-logo-sangkuriang" src="/brand/lapis-sangkuriang.png" alt="" width="56" height="56" />
+                        <Image class="brand-logo-sangkuriang" src={lapisSangkuriangLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
                       ) : brand.slug === 'golden-france' ? (
-                        <img class="brand-logo-golden" src="/brand/golden-france.png" alt="" width="56" height="56" />
+                        <Image class="brand-logo-golden" src={goldenFranceLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
                       ) : (
                         <svg viewBox="0 0 48 48" fill="none">
                           <rect x="5" y="5" width="38" height="38" rx="8" stroke="currentColor" stroke-width="1.8" />

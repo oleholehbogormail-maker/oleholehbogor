@@ -9,6 +9,6 @@ namaToko: "Lapis Bogor Sangkuriang Official Shop"
 gambar: /images/lapis-sangkuriang-blackforest-mini.png
 linkShopee: https://s.shopee.co.id/4B2VkIVjD5
 diperbarui: 2026-12-23
-detail: false
+detail: true
 draft: false
 ---

@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import PreviewGambar from './PreviewGambar.astro';
-import { formatHarga } from '../data';
+import { formatHarga, gambarProduk } from '../data';
 const { p } = Astro.props as { p: CollectionEntry<'produk'> };
 const d = p.data;
 const kategori = d.kategori.replaceAll('-', ' ');
@@ -9,7 +9,7 @@ const kategori = d.kategori.replaceAll('-', ' ');
 <li class="product-card">
   {d.gambar && (
     <div class="product-photo">
-      <PreviewGambar src={d.gambar} alt={d.nama} width={320} height={320} />
+      <PreviewGambar src={gambarProduk(d.gambar)} alt={d.nama} />
     </div>
   )}
   <div class="product-meta"><span>{kategori}</span></div>
