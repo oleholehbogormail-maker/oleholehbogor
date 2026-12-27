@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import doresSnacksLogo from '../assets/brand/dores-snacks.png';
 import goldenFranceLogo from '../assets/brand/golden-france.png';
 import lapisSangkuriangLogo from '../assets/brand/lapis-sangkuriang.png';
+import pusatOlehOlehBogorLogo from '../assets/brand/pusat-oleh-oleh-bogor.png';
 import KartuProduk from '../components/KartuProduk.astro';
 import Base from '../layouts/Base.astro';
 import { brandSlug, semuaProduk } from '../data';
@@ -17,7 +18,7 @@ const brands = [...new Set(produk.map((p) => p.data.brand))]
   }))
   .sort((a, b) => b.jumlah - a.jumlah || a.nama.localeCompare(b.nama, 'id'));
 const brandsPerSlide = 5;
-const brandSlides = Array.from({ length: Math.ceil(brands.length / brandsPerSlide) }, (_, i) =>
+const brandSlides = Array.from({ length: Math.ceil((brands.length + 1) / brandsPerSlide) }, (_, i) =>
   brands.slice(i * brandsPerSlide, i * brandsPerSlide + brandsPerSlide),
 );
 const namaKategori: Record<string, string> = {
@@ -76,71 +77,83 @@ const schema = {
     </div>
   </section>
 
-  {brands.length > 0 && (
-    <section class="brand-section" aria-labelledby="brand-title" aria-roledescription="carousel" data-brand-slider>
-      <div class="brand-section-heading">
-        <div><h2 class="brand-heading" id="brand-title">Brand Lokal Bogor</h2></div>
-        {brandSlides.length > 1 && (
-          <div class="brand-controls" aria-label="Navigasi slide brand">
-            <span class="brand-status" data-brand-status aria-live="polite">01 / {String(brandSlides.length).padStart(2, '0')}</span>
-            <button class="brand-arrow" type="button" data-brand-prev aria-label="Slide brand sebelumnya">‹</button>
-            <button class="brand-arrow" type="button" data-brand-next aria-label="Slide brand berikutnya">›</button>
-          </div>
-        )}
-      </div>
-      <div class="brand-viewport">
-        {brandSlides.map((slide, slideIndex) => (
-          <div
-            class="brand-slide"
-            data-brand-slide
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`Slide ${slideIndex + 1} dari ${brandSlides.length}`}
-            hidden={slideIndex !== 0}
-          >
-            <ul class="brand-track">
-              {slide.map((brand) => (
-                <li class="brand-item">
-                  <a class="brand-card" href={`/brand/${brand.slug}/`}>
-                    <span class={brand.slug === 'dores-snacks' ? 'brand-logo-placeholder brand-logo-placeholder--dores' : brand.slug === 'sangkuriang' ? 'brand-logo-placeholder brand-logo-placeholder--sangkuriang' : brand.slug === 'golden-france' ? 'brand-logo-placeholder brand-logo-placeholder--golden' : 'brand-logo-placeholder'} aria-hidden="true">
-                      {brand.slug === 'dores-snacks' ? (
-                        <Image class="brand-logo-dores" src={doresSnacksLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
-                      ) : brand.slug === 'sangkuriang' ? (
-                        <Image class="brand-logo-sangkuriang" src={lapisSangkuriangLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
-                      ) : brand.slug === 'golden-france' ? (
-                        <Image class="brand-logo-golden" src={goldenFranceLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
-                      ) : (
-                        <svg viewBox="0 0 48 48" fill="none">
-                          <rect x="5" y="5" width="38" height="38" rx="8" stroke="currentColor" stroke-width="1.8" />
-                          <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.8" />
-                          <path d="m10 35 10-10 7 7 5-5 6 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      )}
-                    </span>
-                    <strong class="brand-card-name">{brand.nama}</strong>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+  <section class="brand-section" aria-labelledby="brand-title" aria-roledescription="carousel" data-brand-slider>
+    <div class="brand-section-heading">
+      <div><h2 class="brand-heading" id="brand-title">Brand Lokal Bogor</h2></div>
       {brandSlides.length > 1 && (
-        <div class="brand-indicators" role="group" aria-label="Pilih slide brand">
-          {brandSlides.map((_, i) => (
-            <button
-              class="brand-indicator"
-              type="button"
-              data-brand-indicator
-              data-slide-index={i}
-              aria-label={`Tampilkan slide ${i + 1}`}
-              aria-pressed={i === 0 ? 'true' : 'false'}
-            ></button>
-          ))}
+        <div class="brand-controls" aria-label="Navigasi slide brand">
+          <span class="brand-status" data-brand-status aria-live="polite">01 / {String(brandSlides.length).padStart(2, '0')}</span>
+          <button class="brand-arrow" type="button" data-brand-prev aria-label="Slide brand sebelumnya">‹</button>
+          <button class="brand-arrow" type="button" data-brand-next aria-label="Slide brand berikutnya">›</button>
         </div>
       )}
-    </section>
-  )}
+    </div>
+    <div class="brand-viewport">
+      {brandSlides.map((slide, slideIndex) => (
+        <div
+          class="brand-slide"
+          data-brand-slide
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`Slide ${slideIndex + 1} dari ${brandSlides.length}`}
+          hidden={slideIndex !== 0}
+        >
+          <ul class="brand-track">
+            {slide.map((brand) => (
+              <li class="brand-item">
+                <a class="brand-card" href={`/brand/${brand.slug}/`}>
+                  <span class={brand.slug === 'dores-snacks' ? 'brand-logo-placeholder brand-logo-placeholder--dores' : brand.slug === 'sangkuriang' ? 'brand-logo-placeholder brand-logo-placeholder--sangkuriang' : brand.slug === 'golden-france' ? 'brand-logo-placeholder brand-logo-placeholder--golden' : brand.slug === 'pusat-oleh-oleh-bogor' ? 'brand-logo-placeholder brand-logo-placeholder--pusat' : 'brand-logo-placeholder'} aria-hidden="true">
+                    {brand.slug === 'dores-snacks' ? (
+                      <Image class="brand-logo-dores" src={doresSnacksLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
+                    ) : brand.slug === 'sangkuriang' ? (
+                      <Image class="brand-logo-sangkuriang" src={lapisSangkuriangLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
+                    ) : brand.slug === 'golden-france' ? (
+                      <Image class="brand-logo-golden" src={goldenFranceLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
+                    ) : brand.slug === 'pusat-oleh-oleh-bogor' ? (
+                      <Image class="brand-logo-pusat" src={pusatOlehOlehBogorLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
+                    ) : (
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <rect x="5" y="5" width="38" height="38" rx="8" stroke="currentColor" stroke-width="1.8" />
+                        <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.8" />
+                        <path d="m10 35 10-10 7 7 5-5 6 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                  </span>
+                  <strong class="brand-card-name">{brand.nama}</strong>
+                </a>
+              </li>
+            ))}
+            {slideIndex === brandSlides.length - 1 && (
+              <li class="brand-item">
+                <a class="brand-card brand-card--apply" href="/ajukan-brand/">
+                  <span class="brand-apply-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                      <path d="M24 10v28M10 24h28" />
+                    </svg>
+                  </span>
+                  <strong class="brand-card-name">Ajukan brand</strong>
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {brandSlides.length > 1 && (
+      <div class="brand-indicators" role="group" aria-label="Pilih slide brand">
+        {brandSlides.map((_, i) => (
+          <button
+            class="brand-indicator"
+            type="button"
+            data-brand-indicator
+            data-slide-index={i}
+            aria-label={`Tampilkan slide ${i + 1}`}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          ></button>
+        ))}
+      </div>
+    )}
+  </section>
 
   {kategori.length > 0 && (
     <nav class="category-section" aria-label="Kategori oleh-oleh">
@@ -259,6 +272,10 @@ const schema = {
   .brand-item { flex: 0 0 var(--icon-card-size); min-width: 0; }
   .brand-card { display: grid; width: 100%; min-height: 110px; justify-items: center; align-content: center; gap: .55rem; padding: .75rem .5rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); color: var(--green-dark); text-align: center; text-decoration: none; box-shadow: var(--card-shadow); transition: border-color .18s ease, color .18s ease, transform .18s ease; }
   .brand-card:hover { transform: translateY(-2px); border-color: var(--brick); color: var(--brick); }
+  .brand-card--apply { border: 1.5px dashed var(--brick); background: transparent; box-shadow: none; }
+  .brand-card--apply:hover { background: var(--surface); }
+  .brand-apply-icon { display: grid; width: var(--icon-size); height: var(--icon-size); place-items: center; color: var(--brick); }
+  .brand-apply-icon svg { width: 42px; height: 42px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .brand-logo-placeholder { display: grid; width: var(--icon-size); height: var(--icon-size); place-items: center; color: var(--green); }
   .brand-logo-placeholder svg { width: 46px; height: 46px; }
   .brand-logo-placeholder--dores { width: 84px; }
@@ -267,6 +284,7 @@ const schema = {
   .brand-logo-dores { width: 84px; height: 22px; object-fit: cover; mix-blend-mode: multiply; }
   .brand-logo-sangkuriang { width: 56px; height: 56px; object-fit: contain; mix-blend-mode: multiply; }
   .brand-logo-golden { width: 56px; height: 56px; object-fit: cover; }
+  .brand-logo-pusat { width: 66px; height: 66px; border-radius: .25rem; object-fit: contain; }
   .brand-card-name, .category-name { font-size: .78rem; font-weight: 650; line-height: 1.2; text-align: center; }
   .brand-indicators { display: flex; justify-content: center; gap: .2rem; margin-top: .35rem; }
   .brand-indicator { display: grid; width: 40px; height: 40px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }

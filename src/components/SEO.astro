@@ -1,6 +1,6 @@
 ---
-interface Props { title: string; description: string; type?: 'website' | 'article'; schema?: object; }
-const { title, description, type = 'website', schema } = Astro.props;
+interface Props { title: string; description: string; type?: 'website' | 'article'; schema?: object; noindex?: boolean; }
+const { title, description, type = 'website', schema, noindex = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const crumbs = Astro.url.pathname.split('/').filter(Boolean);
 const breadcrumb = {
@@ -15,6 +15,7 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
 ---
 <title>{title} | oleholehbogor.com</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

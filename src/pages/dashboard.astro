@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatHarga, semuaProduk } from '../data';
+
+const produk = await semuaProduk();
+const now = Date.now();
+const tujuhHari = 7 * 24 * 60 * 60 * 1000;
+const tanggal = (date: Date) =>
+  date.toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<Base
+  title="Dashboard produk"
+  description="Daftar internal produk dan tanggal pengecekan informasi."
+  noindex={true}
+>
+  <section class="dashboard" aria-labelledby="dashboard-title">
+    <p class="eyebrow">Internal · hanya-baca</p>
+    <h1 id="dashboard-title">Dashboard produk</h1>
+    <p class="intro">Daftar produk yang digunakan situs, beserta tanggal terakhir informasi diperbarui.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Nama</th>
+            <th scope="col">Status</th>
+            <th scope="col">Link afiliasi</th>
+            <th scope="col">Link asli</th>
+            <th scope="col">Toko</th>
+            <th scope="col">Harga</th>
+            <th scope="col">Tanggal cek</th>
+          </tr>
+        </thead>
+        <tbody>
+          {produk.map(({ data }) => {
+            const perluDicek = now - data.diperbarui.getTime() > tujuhHari;
+            return (
+              <tr>
+                <th scope="row">{data.nama}</th>
+                <td>{data.draft ? 'Draft' : 'Tayang'}</td>
+                <td>
+                  <a href={data.linkShopee} target="_blank" rel="sponsored nofollow noopener">
+                    Buka tautan
+                  </a>
+                </td>
+                <td>Belum tersedia</td>
+                <td>{data.namaToko ?? 'Belum tersedia'}</td>
+                <td>{data.harga ? formatHarga(data.harga) : 'Belum tersedia'}</td>
+                <td>
+                  {tanggal(data.diperbarui)}
+                  {perluDicek && <span class="stale">Perlu dicek (&gt; 7 hari)</span>}
+                </td>
+              </tr>
+            );
+          })}
+          {produk.length === 0 && (
+            <tr><td colspan="7" class="empty">Belum ada produk.</td></tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dashboard { padding: 2rem 0 4rem; }
+  .eyebrow { margin: 0 0 .45rem; color: var(--brick); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  h1 { margin: 0; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; letter-spacing: -.04em; }
+  .intro { margin: .55rem 0 1.5rem; color: var(--muted); font-size: .9rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: .8rem; text-align: left; }
+  th, td { padding: .8rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--paper); color: var(--green-dark); font-size: .72rem; white-space: nowrap; }
+  tbody th { min-width: 13rem; color: var(--green-dark); font-weight: 650; }
+  tbody td { color: #555148; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td a { color: var(--brick); font-weight: 650; white-space: nowrap; }
+  .stale { display: block; width: fit-content; margin-top: .3rem; padding: .1rem .4rem; border-radius: .25rem; background: #f7e4dc; color: #81351f; font-size: .68rem; font-weight: 700; white-space: nowrap; }
+  .empty { color: var(--muted); text-align: center; }
+</style>

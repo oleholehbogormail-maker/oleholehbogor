@@ -1,5 +1,15 @@
 {
   "name": "oleholehbogor",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-23",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/dashboard*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "DASHBOARD_AUTH", "class_name": "DashboardAuth" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DashboardAuth"] }]
 }
