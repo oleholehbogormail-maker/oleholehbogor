@@ -1,25 +1,23 @@
 ---
 judul: "Oleh-Oleh Bogor yang Tahan Lama untuk Perjalanan Jauh"
-deskripsi: "Mencari oleh-oleh Bogor untuk perjalanan jauh? Kenali jenis yang cenderung lebih awet dan cara mengecek daya tahannya sebelum membeli."
+deskripsi: "Panduan memilih oleh-oleh Bogor untuk perjalanan jauh dengan mengecek masa simpan varian, penyimpanan, dan estimasi pengiriman."
 tanggal: 2027-01-05
 draft: true
 ---
 
-Untuk perjalanan jauh, pilih berdasarkan kadar air dan kemasan. Makanan kering umumnya lebih awet daripada kue basah, tetapi patokan akhirnya tetap tanggal pada label.
+Untuk perjalanan jauh, jangan menebak masa simpan hanya dari jenis makanan. Cocokkan masa simpan varian yang tepat, petunjuk penyimpanan, dan lama pengiriman dengan informasi toko serta label kemasan.
 
 ## Camilan kering
 
-[Rengginang Dores](/produk/rengginang-dores/) termasuk pilihan kering. Jaga agar tidak lembap dan tidak tertindih. Keripik talas dan kacang juga layak dipertimbangkan.
-
-## Manisan
-
-Manisan pala dikenal sebagai oleh-oleh Bogor. Daya tahannya bergantung pada jenisnya (basah atau kering) dan kemasannya, jadi tanyakan kepada penjual.
+[Rengginang Dores](/produk/rengginang-dores/) tercantum memiliki masa simpan 3 bulan pada suhu ruang dalam kemasan plastik. Produk dijual mentah dan perlu digoreng; listing menyebut bahan terasi udang. Rengginang dapat remuk saat dikirim, jadi tanyakan opsi pelindung kemasan kepada penjual.
 
 ## Kue lapis dan brownies
 
 Untuk pembelian online, keterangan Official Shop menyebut [Lapis Sangkuriang Original 500 g](/produk/lapis-sangkuriang-original/) bertahan 3 hari sejak paket diserahkan kepada kurir. Toko menyarankan penyimpanan pada suhu ruang 25°C atau di lemari pendingin 5°C, tetapi tidak menyebut apakah kulkas menambah masa simpan atau berapa lama produk bertahan setelah kemasan dibuka. Periksa label dan estimasi pengiriman sebelum memesan.
 
-Informasi tersebut khusus untuk listing Original reguler 500 g; jangan menganggapnya berlaku untuk semua varian. Untuk [Brownies Insert Cheese Golden France 305 g](/produk/brownies-insert-cheese-golden-france/), periksa masa simpan pada label atau konfirmasikan kepada penjual.
+Informasi tersebut khusus untuk listing Original reguler 500 g; jangan menganggapnya berlaku untuk semua varian. Listing [Lapis Talas Keju Golden France 470 g](/produk/lapis-talas-keju-golden-france/) mencantumkan 4 hari pada suhu ruang 25°C atau 7 hari di kulkas 5°C, tetapi pengiriman listing ini khusus Jabodetabek dengan Instant atau Same Day.
+
+Listing [Browcheese Brownies Insert Cheese Golden France 305 g](/produk/brownies-insert-cheese-golden-france/) mencantumkan masa simpan 10 hari. Titik awal perhitungan, suhu penyimpanan, dan masa setelah kemasan dibuka tidak dicantumkan; periksa label serta estimasi pengiriman sebelum memesan.
 
 ## Sebelum membeli
 

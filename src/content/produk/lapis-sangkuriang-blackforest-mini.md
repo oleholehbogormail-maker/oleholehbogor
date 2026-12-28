@@ -1,10 +1,10 @@
 ---
 nama: "Lapis Bogor Sangkuriang Blackforest Mini Pack 250 g"
 brand: "Sangkuriang"
-deskripsi: "Lapis talas lembut dengan topping cokelat blackforest, kemasan mini 250 g. Cocok untuk camilan atau oleh-oleh; daya tahan 3 hari sejak diserahkan ke kurir."
+deskripsi: "Lapis Sangkuriang Blackforest Mini 250 g. Masa simpan 3 hari sejak diserahkan ke kurir menurut deskripsi toko."
 kategori: kue-dan-roti
 harga: 32000
-dayaTahan: "3 hari sejak paket diserahkan ke kurir; periksa label kemasan"
+dayaTahan: "3 hari sejak diserahkan ke kurir menurut deskripsi; kolom spesifikasi mencantumkan 4 hari"
 namaToko: "Lapis Bogor Sangkuriang Official Shop"
 gambar: /images/lapis-sangkuriang-blackforest-mini.png
 linkShopee: https://s.shopee.co.id/4B2VkIVjD5
@@ -13,18 +13,6 @@ detail: true
 draft: false
 ---
 
-Lapis talas dengan topping cokelat blackforest dalam kemasan mini 250 g. Bisa dinikmati sebagai camilan atau dibawa sebagai oleh-oleh.
+Listing menandai produk ini sebagai makanan pabrikan dan halal, tanpa bahan pengawet. Deskripsi menyebut masa simpan 3 hari sejak paket diserahkan kepada kurir, sementara kolom spesifikasi mencantumkan 4 hari. Untuk pembelian online, gunakan angka 3 hari sebagai acuan.
 
-### Daya tahan dan penyimpanan
-
-Menurut keterangan toko, daya tahan produk 3 hari, dihitung sejak paket diserahkan kepada kurir. Hindari panas dan sinar matahari langsung. Simpan pada suhu ruang sekitar 25°C atau di lemari pendingin sekitar 5°C. Jaga kotak tetap datar dan batasi tumpukan hingga lima kotak. Periksa label kemasan setelah produk diterima.
-
-Keterangan toko tidak menjelaskan apakah penyimpanan di kulkas menambah masa simpan atau berapa lama produk bertahan setelah kemasan dibuka.
-
-### Saran pengiriman
-
-Karena masa simpannya singkat, pilih layanan instan atau same-day untuk area dekat. Untuk kiriman luar kota atau pulau, toko menyarankan layanan next-day jika tersedia. Lama perjalanan bergantung pada kurir, jadi periksa estimasi sebelum memesan.
-
-Keterangan toko menyebut pesanan sebelum pukul 13.00 dijadwalkan dikirim pada hari yang sama, sedangkan pesanan setelahnya dikirim hari berikutnya. Toko juga mencantumkan proses pengemasan dapat memerlukan hingga dua hari; konfirmasikan jadwal terbaru sebelum checkout. JNE dan J&T tidak melakukan pengiriman pada hari Minggu menurut keterangan toko.
-
-Jika perlu mengajukan klaim barang kurang atau salah, toko meminta video saat membuka paket sebagai bukti.
+Simpan pada suhu ruang 25°C atau di lemari pendingin 5°C. Letakkan boks mendatar dan batasi tumpukan hingga lima boks. Toko menyarankan layanan Instant, Same Day, atau Next Day, dengan batas pesanan pukul 13.00 untuk pengiriman hari yang sama. Satu kardus memuat maksimal 24 boks mini. JNE dan J&T tidak mengirim pada hari Minggu menurut keterangan toko.

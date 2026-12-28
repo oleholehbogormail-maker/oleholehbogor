@@ -40,6 +40,7 @@ const schema = {
       {d.namaToko && <div><dt>Toko</dt><dd>{d.namaToko}</dd></div>}
       <div><dt>Info diperbarui</dt><dd>{d.diperbarui.toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'UTC' })}</dd></div>
     </dl>
+    <p class="product-note">Listing tidak mencantumkan masa simpan setelah kemasan dibuka atau kelayakan penyimpanan di freezer. Ikuti label kemasan atau konfirmasikan kepada penjual.</p>
     <a class="beli" href={d.linkShopee} target="_blank" rel="sponsored nofollow noopener">Lihat produk di Shopee <span aria-hidden="true">↗</span></a>
   </article>
   <section class="related-products" aria-labelledby="related-products-title">
@@ -62,6 +63,7 @@ const schema = {
   dt { color: var(--muted); font-size: .78rem; }
   dd { margin: 0; color: var(--green-dark); font-size: .82rem; font-weight: 600; }
   .price-note { display: block; margin-top: .2rem; color: var(--muted); font-size: .72rem; font-weight: 400; }
+  .product-note { margin: 0 0 1rem; color: var(--muted); font-size: .78rem; }
   .beli { display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; padding: .7rem 0; border-bottom: 1px solid var(--brick); color: var(--brick); font-size: .85rem; font-weight: 650; text-decoration: none; }
   .beli:hover { color: var(--green-dark); border-color: var(--green-dark); }
   .related-products { padding: 0 0 4rem; }
