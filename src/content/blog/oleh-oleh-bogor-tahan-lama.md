@@ -17,7 +17,9 @@ Manisan pala dikenal sebagai oleh-oleh Bogor. Daya tahannya bergantung pada jeni
 
 ## Kue lapis dan brownies
 
-[Lapis Sangkuriang Original 500 g](/produk/lapis-sangkuriang-original/) dan [Brownies Insert Cheese Golden France 305 g](/produk/brownies-insert-cheese-golden-france/) enak dibawa pulang, tetapi pastikan masa simpannya cukup untuk lama perjalanan Anda.
+Untuk pembelian online, keterangan Official Shop menyebut [Lapis Sangkuriang Original 500 g](/produk/lapis-sangkuriang-original/) bertahan 3 hari sejak paket diserahkan kepada kurir. Toko menyarankan penyimpanan pada suhu ruang 25°C atau di lemari pendingin 5°C, tetapi tidak menyebut apakah kulkas menambah masa simpan atau berapa lama produk bertahan setelah kemasan dibuka. Periksa label dan estimasi pengiriman sebelum memesan.
+
+Informasi tersebut khusus untuk listing Original reguler 500 g; jangan menganggapnya berlaku untuk semua varian. Untuk [Brownies Insert Cheese Golden France 305 g](/produk/brownies-insert-cheese-golden-france/), periksa masa simpan pada label atau konfirmasikan kepada penjual.
 
 ## Sebelum membeli
 

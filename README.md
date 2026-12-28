@@ -9,6 +9,7 @@
 7. Di Google Search Console, tambahkan properti Domain `oleholehbogor.com`
 8. Verifikasi kepemilikan dengan record TXT yang diberikan Google di penyedia DNS domain, lalu klik Verify di Search Console
 9. Di menu Sitemaps Search Console, kirim `https://oleholehbogor.com/sitemap-index.xml` (`/sitemap.xml` tetap diarahkan ke sitemap ini)
+10. Gunakan [to-do SEO 30 hari](./docs/to-do-seo-30-hari.md) sebagai panduan rutin untuk meningkatkan konten dan mengevaluasi trafik organik
 
 ## Akses dashboard
 
