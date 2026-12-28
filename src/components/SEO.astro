@@ -1,6 +1,6 @@
 ---
-interface Props { title: string; description: string; type?: 'website' | 'article'; schema?: object; noindex?: boolean; }
-const { title, description, type = 'website', schema, noindex = false } = Astro.props;
+interface Props { title: string; description: string; type?: 'website' | 'article'; image?: string; schema?: object; noindex?: boolean; }
+const { title, description, type = 'website', image, schema, noindex = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const crumbs = Astro.url.pathname.split('/').filter(Boolean);
 const breadcrumb = {
@@ -22,8 +22,11 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
 <meta property="og:url" content={url} />
 <meta property="og:type" content={type} />
 <meta property="og:locale" content="id_ID" />
-<meta name="twitter:card" content="summary" />
+{image && <meta property="og:image" content={image} />}
+{image && <meta property="og:image:alt" content={title} />}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={`${title} | oleholehbogor.com`} />
 <meta name="twitter:description" content={description} />
+{image && <meta name="twitter:image" content={image} />}
 <script is:inline type="application/ld+json" set:html={json(breadcrumb)} />
 {schema && <script is:inline type="application/ld+json" set:html={json(schema)} />}
