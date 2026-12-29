@@ -1,8 +1,8 @@
 ---
 judul: "Oleh-Oleh Bogor yang Tahan Lama untuk Perjalanan Jauh"
 deskripsi: "Panduan memilih oleh-oleh Bogor untuk perjalanan jauh dengan mengecek masa simpan varian, penyimpanan, dan estimasi pengiriman."
-tanggal: 2027-01-05
-draft: true
+tanggal: 2026-12-29
+draft: false
 ---
 
 Untuk perjalanan jauh, jangan menebak masa simpan hanya dari jenis makanan. Cocokkan masa simpan varian yang tepat, petunjuk penyimpanan, dan lama pengiriman dengan informasi toko serta label kemasan.
