@@ -1,6 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import ListingHero from '../../components/ListingHero.astro';
 import Base from '../../layouts/Base.astro';
+import kebunRayaBogorImage from '../../assets/wisata/kebun-raya-bogor.png';
+import tamanSafariBogorImage from '../../assets/wisata/taman-safari-bogor.png';
 ---
 <Base
   title="Wisata Bogor: Panduan Tempat dan Informasi Kunjungan"
@@ -23,18 +26,42 @@ import Base from '../../layouts/Base.astro';
     <ul class="destination-list" id="destinasi">
       <li>
         <a class="destination-card" href="/wisata/kebun-raya-bogor/">
-          <span class="destination-location">Kota Bogor</span>
-          <h2>Kebun Raya Bogor</h2>
-          <p>Informasi alamat, jam operasional, kanal tiket, paket bundling, dan tarif kendaraan sewa.</p>
-          <span class="destination-link">Baca panduan <span aria-hidden="true">→</span></span>
+          <Image
+            class="destination-image"
+            src={kebunRayaBogorImage}
+            alt="Gerbang Pintu 1 Kebun Raya Bogor"
+            width={1024}
+            height={673}
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="destination-card-content">
+            <span class="destination-location">Kota Bogor</span>
+            <h2>Kebun Raya Bogor</h2>
+            <p>Informasi alamat, jam operasional, kanal tiket, paket bundling, dan tarif kendaraan sewa.</p>
+            <span class="destination-link">Baca panduan <span aria-hidden="true">→</span></span>
+          </div>
         </a>
       </li>
       <li>
         <a class="destination-card" href="/wisata/taman-safari-bogor/">
-          <span class="destination-location">Cisarua, Kabupaten Bogor</span>
-          <h2>Taman Safari Indonesia Bogor</h2>
-          <p>Informasi lokasi, aktivitas, estimasi Safari Journey, kanal booking, dan hal yang perlu dikonfirmasi.</p>
-          <span class="destination-link">Baca panduan <span aria-hidden="true">→</span></span>
+          <Image
+            class="destination-image"
+            src={tamanSafariBogorImage}
+            alt="Penanda Taman Safari Bogor di area pintu masuk"
+            width={1024}
+            height={580}
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="destination-card-content">
+            <span class="destination-location">Cisarua, Kabupaten Bogor</span>
+            <h2>Taman Safari Indonesia Bogor</h2>
+            <p>Informasi lokasi, aktivitas, estimasi Safari Journey, kanal booking, dan hal yang perlu dikonfirmasi.</p>
+            <span class="destination-link">Baca panduan <span aria-hidden="true">→</span></span>
+          </div>
         </a>
       </li>
     </ul>
@@ -44,9 +71,11 @@ import Base from '../../layouts/Base.astro';
 <style>
   .tourism-page { max-width: 1080px; margin: 0 auto; padding: 0 0 5rem; }
   .destination-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-  .destination-card { display: flex; min-height: 250px; flex-direction: column; align-items: flex-start; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: var(--card-shadow); transition: border-color .18s ease, transform .18s ease; }
+  .destination-card { display: flex; min-height: 250px; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: var(--card-shadow); transition: border-color .18s ease, transform .18s ease; }
   .destination-card:hover { transform: translateY(-2px); border-color: var(--brick); }
   .destination-card:focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; }
+  .destination-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--paper); }
+  .destination-card-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.5rem; }
   .destination-location { display: inline-flex; min-height: 30px; align-items: center; padding: .2rem .65rem; border-radius: 99px; background: var(--paper); color: var(--muted); font-size: .7rem; font-weight: 650; }
   h2 { margin: 1rem 0 .55rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; font-weight: 500; letter-spacing: -.025em; }
   .destination-card p { margin: 0; color: #555148; font-size: .88rem; line-height: 1.7; }
@@ -54,6 +83,6 @@ import Base from '../../layouts/Base.astro';
   .destination-card:hover .destination-link { color: var(--green-dark); }
   @media (max-width: 650px) {
     .destination-list { grid-template-columns: 1fr; }
-    .destination-card { min-height: 220px; }
+    .destination-card-content { min-height: 220px; padding: 1.25rem; }
   }
 </style>
