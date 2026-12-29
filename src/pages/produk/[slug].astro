@@ -10,7 +10,9 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const d = item.data;
 const { Content } = await render(item);
-const produkLain = (await semuaProduk()).filter((produk) => produk.data.brand === d.brand && produk.id !== item.id);
+const produkLain = (await semuaProduk())
+  .filter((produk) => produk.data.brand === d.brand && produk.id !== item.id)
+  .slice(0, 6);
 const description = `${d.deskripsi}${d.harga ? ` Estimasi harga ${formatHarga(d.harga)}.` : ''} Cek detail dan ketersediaan terkini langsung di halaman penjual Shopee.`;
 const image = d.gambar ? gambarProduk(d.gambar) : undefined;
 const imageUrl = image ? new URL(image.src, Astro.site).href : undefined;
@@ -44,7 +46,10 @@ const schema = {
     <a class="beli" href={d.linkShopee} target="_blank" rel="sponsored nofollow noopener">Lihat produk di Shopee <span aria-hidden="true">↗</span></a>
   </article>
   <section class="related-products" aria-labelledby="related-products-title">
-    <h2 id="related-products-title">Produk lain dari brand ini</h2>
+    <div class="related-heading">
+      <h2 id="related-products-title">Produk lain dari brand ini</h2>
+      <a class="related-action" href={`/brand/${brandSlug(d.brand)}/`}>Lihat semua produk brand</a>
+    </div>
     {produkLain.length > 0 ? (
       <ul class="product-grid">{produkLain.map((product) => <KartuProduk p={product} />)}</ul>
     ) : <p>Belum ada produk lain dari brand ini.</p>}
@@ -67,9 +72,15 @@ const schema = {
   .beli { display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; padding: .7rem 0; border-bottom: 1px solid var(--brick); color: var(--brick); font-size: .85rem; font-weight: 650; text-decoration: none; }
   .beli:hover { color: var(--green-dark); border-color: var(--green-dark); }
   .related-products { padding: 0 0 4rem; }
-  .related-products h2 { margin-bottom: 1.2rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; font-weight: 500; }
+  .related-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+  .related-products h2 { margin: 0; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; font-weight: 500; }
+  .related-action { display: inline-flex; min-height: 44px; flex: 0 0 auto; align-items: center; color: var(--brick); font-size: .78rem; font-weight: 700; text-decoration: none; }
+  .related-action:hover { color: var(--green-dark); }
   .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); list-style: none; }
   @media (max-width: 850px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .product-grid { grid-template-columns: 1fr; gap: .7rem; } }
+  @media (max-width: 600px) {
+    .related-heading { align-items: flex-start; flex-direction: column; }
+    .product-grid { grid-template-columns: 1fr; gap: .7rem; }
+  }
   @media (max-width: 500px) { .facts div { grid-template-columns: 1fr; gap: .2rem; } }
 </style>
