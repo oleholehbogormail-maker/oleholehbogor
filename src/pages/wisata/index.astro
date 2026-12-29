@@ -1,0 +1,59 @@
+---
+import ListingHero from '../../components/ListingHero.astro';
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="Wisata Bogor: Panduan Tempat dan Informasi Kunjungan"
+  description="Jelajahi panduan wisata Bogor dengan informasi alamat, aktivitas, kanal resmi, dan hal yang perlu dicek sebelum berkunjung."
+>
+  <section class="tourism-page" aria-labelledby="tourism-title">
+    <ListingHero
+      titleId="tourism-title"
+      title="Wisata Bogor"
+      intro="Temukan destinasi menarik di Bogor dan siapkan kunjungan dengan informasi yang tepat."
+      primaryAction={{ label: 'Jelajahi destinasi', href: '#destinasi', icon: '↓' }}
+      secondaryAction={{ label: 'Baca blog Bogor', href: '/blog/', icon: '↗' }}
+      steps={[
+        { title: 'Pilih tujuan', description: 'Temukan destinasi yang cocok untuk rencana liburanmu.' },
+        { title: 'Cek info terbaru', description: 'Periksa jadwal, tiket, dan ketentuan lewat kanal resmi.' },
+        { title: 'Rencanakan perjalanan', description: 'Catat lokasi dan siapkan kunjungan sebelum berangkat.' },
+      ]}
+    />
+
+    <ul class="destination-list" id="destinasi">
+      <li>
+        <a class="destination-card" href="/wisata/kebun-raya-bogor/">
+          <span class="destination-location">Kota Bogor</span>
+          <h2>Kebun Raya Bogor</h2>
+          <p>Informasi alamat, jam operasional, kanal tiket, paket bundling, dan tarif kendaraan sewa.</p>
+          <span class="destination-link">Baca panduan <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="destination-card" href="/wisata/taman-safari-bogor/">
+          <span class="destination-location">Cisarua, Kabupaten Bogor</span>
+          <h2>Taman Safari Indonesia Bogor</h2>
+          <p>Informasi lokasi, aktivitas, estimasi Safari Journey, kanal booking, dan hal yang perlu dikonfirmasi.</p>
+          <span class="destination-link">Baca panduan <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .tourism-page { max-width: 1080px; margin: 0 auto; padding: 0 0 5rem; }
+  .destination-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+  .destination-card { display: flex; min-height: 250px; flex-direction: column; align-items: flex-start; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: var(--card-shadow); transition: border-color .18s ease, transform .18s ease; }
+  .destination-card:hover { transform: translateY(-2px); border-color: var(--brick); }
+  .destination-card:focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; }
+  .destination-location { display: inline-flex; min-height: 30px; align-items: center; padding: .2rem .65rem; border-radius: 99px; background: var(--paper); color: var(--muted); font-size: .7rem; font-weight: 650; }
+  h2 { margin: 1rem 0 .55rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; font-weight: 500; letter-spacing: -.025em; }
+  .destination-card p { margin: 0; color: #555148; font-size: .88rem; line-height: 1.7; }
+  .destination-link { display: inline-flex; min-height: 44px; align-items: center; gap: .45rem; margin-top: auto; padding-top: 1rem; color: var(--brick); font-size: .8rem; font-weight: 700; }
+  .destination-card:hover .destination-link { color: var(--green-dark); }
+  @media (max-width: 650px) {
+    .destination-list { grid-template-columns: 1fr; }
+    .destination-card { min-height: 220px; }
+  }
+</style>

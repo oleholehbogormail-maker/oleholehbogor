@@ -6,7 +6,7 @@ const { p } = Astro.props as { p: CollectionEntry<'produk'> };
 const d = p.data;
 const kategori = d.kategori.replaceAll('-', ' ');
 ---
-<li class="product-card">
+<li class="product-card" data-product-card data-search-text={`${d.nama} ${d.brand} ${kategori} ${d.deskripsi}`}>
   {d.gambar && (
     <div class="product-photo">
       <PreviewGambar src={gambarProduk(d.gambar)} alt={d.nama} />

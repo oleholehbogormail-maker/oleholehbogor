@@ -1,0 +1,81 @@
+---
+interface Action {
+  label: string;
+  href: string;
+  icon: string;
+}
+
+interface Step {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  titleId: string;
+  title: string;
+  intro: string;
+  primaryAction: Action;
+  secondaryAction: Action;
+  steps: Step[];
+}
+
+const { titleId, title, intro, primaryAction, secondaryAction, steps } = Astro.props;
+---
+<section class="listing-intro" aria-labelledby={titleId}>
+  <header class="listing-hero">
+    <div class="listing-hero-copy">
+      <h1 id={titleId}>{title}</h1>
+      <p class="listing-hero-description">{intro}</p>
+      <div class="listing-hero-actions">
+        <a class="listing-hero-action listing-hero-action--primary" href={primaryAction.href}>
+          {primaryAction.label} <span aria-hidden="true">{primaryAction.icon}</span>
+        </a>
+        <a class="listing-hero-action listing-hero-action--secondary" href={secondaryAction.href}>
+          {secondaryAction.label} <span aria-hidden="true">{secondaryAction.icon}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="listing-steps" aria-label="Panduan singkat">
+    {steps.map((step, index) => (
+      <article class="listing-step">
+        <span class="listing-step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <div>
+          <h2>{step.title}</h2>
+          <p>{step.description}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+</section>
+
+<style>
+  .listing-intro { position: relative; }
+  .listing-hero { position: relative; isolation: isolate; padding: 3.5rem 0 4.25rem; background: var(--green); color: var(--surface); text-align: center; box-shadow: 0 0 0 100vmax var(--green); clip-path: inset(0 -100vmax); }
+  .listing-hero-copy { max-width: 850px; margin: 0 auto; }
+  .listing-hero h1 { max-width: 850px; margin: 0 auto; color: var(--surface); font-family: inherit; font-size: clamp(2.45rem, 5.2vw, 4.35rem); font-weight: 760; letter-spacing: -.055em; line-height: 1.08; }
+  .listing-hero-description { max-width: 710px; margin: 1.15rem auto 1.75rem; color: #e7e4dc; font-size: 1rem; line-height: 1.7; }
+  .listing-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+  .listing-hero-action { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: .55rem; padding: .7rem 1.15rem; border: 1px solid transparent; border-radius: .55rem; color: var(--surface); font-size: .82rem; font-weight: 700; text-decoration: none; transition: background-color .18s ease, border-color .18s ease, transform .18s ease; }
+  .listing-hero-action--primary { background: var(--brick); }
+  .listing-hero-action--primary:hover { background: var(--green-dark); }
+  .listing-hero-action--secondary { border-color: #ffffff55; }
+  .listing-hero-action--secondary:hover { background: #ffffff12; border-color: #ffffffa0; }
+  .listing-hero-action:hover { transform: translateY(-1px); }
+  .listing-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 1080px; margin: -1.55rem auto 0; padding: 1.2rem 1.5rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--card-shadow); }
+  .listing-step { display: flex; min-width: 0; align-items: flex-start; gap: .8rem; }
+  .listing-step + .listing-step { padding-left: 1.2rem; border-left: 1px solid var(--line); }
+  .listing-step-number { flex: 0 0 auto; padding-top: .1rem; color: var(--brick); font-family: Georgia, "Times New Roman", serif; font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .listing-step h2 { margin: 0 0 .2rem; color: var(--green-dark); font-family: inherit; font-size: .84rem; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+  .listing-step p { margin: 0; color: #625e55; font-size: .73rem; line-height: 1.5; }
+  @media (max-width: 650px) {
+    .listing-hero { padding: 2.7rem 0 3rem; }
+    .listing-hero h1 { font-size: clamp(2.3rem, 9.5vw, 3.35rem); }
+    .listing-hero-description { margin: 1rem auto 1.4rem; font-size: .9rem; }
+    .listing-hero-actions { max-width: 330px; flex-direction: column; align-items: stretch; margin: 0 auto; }
+    .listing-steps { grid-template-columns: 1fr; gap: 0; margin-top: -1rem; padding: .35rem 1rem; }
+    .listing-step { padding: .85rem 0; }
+    .listing-step + .listing-step { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
+  }
+</style>

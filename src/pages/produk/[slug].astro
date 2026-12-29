@@ -27,7 +27,7 @@ const schema = {
 ---
 <Base title={d.nama} description={description} image={imageUrl} schema={schema}>
   <article class="product-detail">
-    <a class="back-link" href="/">← Kembali ke daftar</a>
+    <a class="back-link" href="/oleh-oleh/">← Kembali ke daftar oleh-oleh</a>
     <p class="eyebrow"><a href={`/kategori/${d.kategori}/`}>{d.kategori.replaceAll('-', ' ')}</a> · <a href={`/brand/${brandSlug(d.brand)}/`}>{d.brand}</a></p>
     <h1>{d.nama}</h1>
     <p class="dek">{d.deskripsi}</p>

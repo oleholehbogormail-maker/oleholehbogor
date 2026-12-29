@@ -1,10 +1,12 @@
 ---
 import SEO from '../components/SEO.astro';
+import { ClientRouter } from 'astro:transitions';
 const props = Astro.props;
 ---
 <!doctype html>
 <html lang="id">
   <head>
+    <ClientRouter />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
@@ -23,8 +25,9 @@ const props = Astro.props;
         </button>
         <nav id="primary-navigation" aria-label="Navigasi utama" data-primary-navigation>
           <a class="nav-link" href="/">Beranda</a>
-          <a class="nav-link" href="/blog/">Cerita Bogor</a>
-          <a class="nav-cta" href="/#produk">Jelajahi produk <span aria-hidden="true">→</span></a>
+          <a class="nav-link" href="/blog/">Blog</a>
+          <a class="nav-link" href="/wisata/">Wisata</a>
+          <a class="nav-cta" href="/oleh-oleh/">Oleh-oleh</a>
         </nav>
       </header>
       <main><slot /></main>
@@ -48,32 +51,69 @@ const props = Astro.props;
   </body>
 </html>
 <script>
-  const header = document.querySelector<HTMLElement>('[data-site-header]');
-  const toggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
-  const navigation = header?.querySelector<HTMLElement>('[data-primary-navigation]');
+  const setMenuOpen = (open: boolean) => {
+    const header = document.querySelector<HTMLElement>('[data-site-header]');
+    const toggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    if (!header || !toggle) return;
 
-  if (header && toggle && navigation) {
-    const setMenuOpen = (open: boolean) => {
-      header.dataset.navOpen = String(open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
-    };
+    header.dataset.navOpen = String(open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  };
 
-    toggle.addEventListener('click', () => {
+  const setCurrentNavigation = () => {
+    const navigation = document.querySelector<HTMLElement>('[data-primary-navigation]');
+    if (!navigation) return;
+    navigation.querySelectorAll('a[aria-current]').forEach((link) => link.removeAttribute('aria-current'));
+
+    const pathname = window.location.pathname.endsWith('/')
+      ? window.location.pathname
+      : `${window.location.pathname}/`;
+    const isProductSection = pathname === '/' && window.location.hash === '#produk';
+    const isOlehOlehPage =
+      pathname.startsWith('/oleh-oleh/') ||
+      pathname.startsWith('/produk/') ||
+      pathname.startsWith('/brand/') ||
+      pathname.startsWith('/kategori/');
+    const currentLink = isProductSection || isOlehOlehPage
+      ? navigation.querySelector<HTMLAnchorElement>('.nav-cta')
+      : pathname === '/'
+        ? navigation.querySelector<HTMLAnchorElement>('a[href="/"]')
+        : pathname.startsWith('/blog/')
+          ? navigation.querySelector<HTMLAnchorElement>('a[href="/blog/"]')
+          : pathname.startsWith('/wisata/')
+            ? navigation.querySelector<HTMLAnchorElement>('a[href="/wisata/"]')
+            : null;
+
+    if (currentLink) currentLink.setAttribute('aria-current', isProductSection ? 'location' : 'page');
+  };
+
+  document.addEventListener('astro:page-load', () => {
+    setMenuOpen(false);
+    setCurrentNavigation();
+  });
+  window.addEventListener('hashchange', setCurrentNavigation);
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const toggle = target.closest<HTMLButtonElement>('[data-nav-toggle]');
+    if (toggle) {
       setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
+      return;
+    }
 
-    navigation.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenuOpen(false));
-    });
+    if (target.closest('[data-primary-navigation] a')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setMenuOpen(false);
-        toggle.focus();
-      }
-    });
-  }
+    const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    if (toggle?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
 </script>
 <style is:global>
     :root { color-scheme: light; --green: #304b3d; --green-dark: #21372c; --brick: #a64d32; --ink: #302f2a; --muted: #77736a; --line: #ded8cc; --surface: #fffdf8; --paper: #f5f1e8; --card-radius: .65rem; --card-shadow: 0 3px 8px #17181218; --icon-card-size: 104px; --icon-size: 48px; }
@@ -90,10 +130,11 @@ const props = Astro.props;
     .brand-tagline { display: block; margin: .05rem 0 0 clamp(40px, 4.5vw, 50px); color: var(--muted); font-size: .62rem; letter-spacing: .025em; }
     .site-header nav { display: flex; align-items: center; gap: 1.7rem; }
     .nav-toggle { display: none; }
-    .nav-link { color: #5f5b52; font-size: .82rem; font-weight: 550; text-decoration: none; }
+    .nav-link { border-bottom: 1px solid transparent; color: #5f5b52; font-size: .82rem; font-weight: 550; text-decoration: none; }
     .nav-link:hover { color: var(--brick); }
-    .nav-cta { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 0; border-bottom: 1px solid var(--brick); color: var(--brick); font-size: .8rem; font-weight: 650; text-decoration: none; }
-    .nav-cta:hover { color: var(--green-dark); border-color: var(--green-dark); }
+    .nav-cta { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 0; border-bottom: 1px solid transparent; color: var(--brick); font-size: .8rem; font-weight: 650; text-decoration: none; }
+    .nav-link[aria-current="page"], .nav-cta[aria-current="location"] { border-bottom-color: var(--brick); }
+    .nav-cta:hover { color: var(--green-dark); }
     main { min-height: 55vh; }
     footer.site-footer { position: relative; isolation: isolate; margin-top: 2.5rem; padding: 2.5rem 0 1.25rem; background: var(--green-dark); color: var(--paper); box-shadow: 0 0 0 100vmax var(--green-dark); clip-path: inset(0 -100vmax); }
     .footer-main { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem, 5vw, 4rem); }

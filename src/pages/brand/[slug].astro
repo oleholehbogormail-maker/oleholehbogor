@@ -25,7 +25,7 @@ const description = `Lihat ${daftar.length} produk ${brand} di katalog oleholehb
     <h1>{brand}</h1>
   </section>
   <section class="brand-page">
-    <a class="back-link" href="/">← Kembali ke beranda</a>
+    <a class="back-link" href="/oleh-oleh/">← Kembali ke katalog oleh-oleh</a>
     <p class="result-count">{daftar.length} produk dari brand ini</p>
     <ul class="product-grid">{daftar.map((p) => <KartuProduk p={p} />)}</ul>
   </section>

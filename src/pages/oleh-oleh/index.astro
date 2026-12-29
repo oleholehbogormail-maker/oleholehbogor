@@ -1,0 +1,271 @@
+---
+import { Image } from 'astro:assets';
+import doresSnacksLogo from '../../assets/brand/dores-snacks.png';
+import goldenFranceLogo from '../../assets/brand/golden-france.png';
+import lapisSangkuriangLogo from '../../assets/brand/lapis-sangkuriang.png';
+import pusatOlehOlehBogorLogo from '../../assets/brand/pusat-oleh-oleh-bogor.png';
+import KartuProduk from '../../components/KartuProduk.astro';
+import ListingHero from '../../components/ListingHero.astro';
+import Base from '../../layouts/Base.astro';
+import { brandSlug, semuaProduk } from '../../data';
+
+const produk = await semuaProduk();
+const kategoriNama: Record<string, string> = {
+  'kue-dan-roti': 'Kue & Roti',
+  camilan: 'Camilan',
+  minuman: 'Minuman',
+  'tahan-lama': 'Tahan Lama',
+};
+const kategori = [...new Set(produk.map((p) => p.data.kategori))]
+  .map((slug) => ({
+    slug,
+    nama: kategoriNama[slug] ?? slug.replaceAll('-', ' '),
+    jumlah: produk.filter((p) => p.data.kategori === slug).length,
+  }))
+  .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+const brand = [...new Set(produk.map((p) => p.data.brand))]
+  .map((nama) => ({
+    nama,
+    slug: brandSlug(nama),
+    jumlah: produk.filter((p) => p.data.brand === nama).length,
+  }))
+  .sort((a, b) => b.jumlah - a.jumlah || a.nama.localeCompare(b.nama, 'id'));
+---
+<Base
+  title="Oleh-Oleh Bogor: Katalog Produk, Brand, dan Kategori"
+  description="Jelajahi katalog oleh-oleh Bogor berdasarkan produk, brand, atau kategori. Cari informasi produk dan periksa harga terbaru di halaman penjual."
+>
+  <section class="catalog-page">
+    <ListingHero
+      titleId="catalog-title"
+      title="Oleh-Oleh Bogor"
+      intro="Kami carikan produk terbaik di Bogor untuk kamu bawa pulang."
+      primaryAction={{ label: 'Lihat daftar produk', href: '#semua-oleh-oleh', icon: '↓' }}
+      secondaryAction={{ label: 'Baca cerita Bogor', href: '/blog/', icon: '↗' }}
+      steps={[
+        { title: 'Pilih oleh-oleh', description: 'Temukan camilan, kue, dan buah tangan favoritmu.' },
+        { title: 'Kenali detailnya', description: 'Baca informasi produk, harga, dan ketersediaan dari toko.' },
+        { title: 'Lanjut ke toko', description: 'Cek detail terbaru, lalu pesan melalui toko pilihanmu.' },
+      ]}
+    />
+
+    <section class="brand-section" id="brand" aria-labelledby="brand-title">
+      <h2 class="directory-heading" id="brand-title">Brand Lokal Bogor</h2>
+      <ul class="brand-list">
+        {brand.map((item) => (
+          <li class="brand-item">
+            <a class="brand-card" href={`/brand/${item.slug}/`}>
+              <span class={item.slug === 'dores-snacks' ? 'brand-logo-placeholder brand-logo-placeholder--dores' : item.slug === 'sangkuriang' ? 'brand-logo-placeholder brand-logo-placeholder--sangkuriang' : item.slug === 'golden-france' ? 'brand-logo-placeholder brand-logo-placeholder--golden' : item.slug === 'pusat-oleh-oleh-bogor' ? 'brand-logo-placeholder brand-logo-placeholder--pusat' : 'brand-logo-placeholder'} aria-hidden="true">
+                {item.slug === 'dores-snacks' ? (
+                  <Image class="brand-logo-dores" src={doresSnacksLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
+                ) : item.slug === 'sangkuriang' ? (
+                  <Image class="brand-logo-sangkuriang" src={lapisSangkuriangLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
+                ) : item.slug === 'golden-france' ? (
+                  <Image class="brand-logo-golden" src={goldenFranceLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
+                ) : item.slug === 'pusat-oleh-oleh-bogor' ? (
+                  <Image class="brand-logo-pusat" src={pusatOlehOlehBogorLogo} alt="" width={320} height={320} format="webp" loading="lazy" decoding="async" />
+                ) : (
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <rect x="5" y="5" width="38" height="38" rx="8" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.8" />
+                    <path d="m10 35 10-10 7 7 5-5 6 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+              </span>
+              <strong class="brand-card-name">{item.nama}</strong>
+            </a>
+          </li>
+        ))}
+        <li class="brand-item">
+          <a class="brand-card brand-card--apply" href="/ajukan-brand/">
+            <span class="brand-apply-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 10v28M10 24h28" />
+              </svg>
+            </span>
+            <strong class="brand-card-name">Ajukan brand</strong>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <nav class="category-section" id="kategori" aria-labelledby="category-title">
+      <h2 class="directory-heading" id="category-title">Kategori Produk Lokal Bogor</h2>
+      <div class="category-list">
+        {kategori.map((item) => (
+          <a class="category-link" href={`/kategori/${item.slug}/`} aria-label={`Kategori ${item.nama}`} title={item.nama}>
+            <span class="category-icon" aria-hidden="true">
+              {item.slug === 'kue-dan-roti' && (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M7 34h34l-4 7H11l-4-7Z" />
+                  <path d="m11 34 7-16h12l7 16M18 18c0-3 2-5 6-5s6 2 6 5M10 44h28" />
+                </svg>
+              )}
+              {item.slug === 'camilan' && (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M15 7h18l-2 5 5 29H12l5-29-2-5Z" />
+                  <path d="m17 13 3-6m11 6-3-6M18 27l6-5 6 5-6 7-6-7Z" />
+                </svg>
+              )}
+              {item.slug === 'minuman' && (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M14 17h22l-3 25H17l-3-25ZM18 17l-2-7h14l5 7M28 10l5-5" />
+                  <path d="M19 27h12" />
+                </svg>
+              )}
+              {item.slug === 'tahan-lama' && (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M14 10h20l-2 5 4 25H12l4-25-2-5ZM16 15h16M18 25h12" />
+                  <path d="M19 7h10" />
+                </svg>
+              )}
+              {!['kue-dan-roti', 'camilan', 'minuman', 'tahan-lama'].includes(item.slug) && (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="5" y="5" width="38" height="38" rx="8" />
+                  <circle cx="18" cy="18" r="3" />
+                  <path d="m10 35 10-10 7 7 5-5 6 8" />
+                </svg>
+              )}
+            </span>
+            <span class="category-name">{item.nama}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+
+    <section class="product-section" id="semua-oleh-oleh" aria-labelledby="products-title">
+      <div class="search-panel" role="search">
+        <input
+          id="product-search"
+          type="search"
+          placeholder="Cari oleh-oleh..."
+          aria-label="Cari oleh-oleh berdasarkan nama, brand, kategori, atau deskripsi"
+          autocomplete="off"
+          aria-controls="product-results"
+          data-product-search
+        />
+      </div>
+      <div class="section-heading">
+        <h2 id="products-title">Semua oleh-oleh</h2>
+        <span class="product-count" data-search-status role="status" aria-live="polite">{produk.length} pilihan</span>
+      </div>
+      <ul class="product-grid" id="product-results" data-product-list>
+        {produk.map((p) => <KartuProduk p={p} />)}
+      </ul>
+      <button class="load-more" type="button" data-load-more hidden>
+        <span data-load-more-label>Load more</span>
+        <span class="load-more-spinner" data-load-more-spinner aria-hidden="true" hidden></span>
+      </button>
+      <p class="empty-state" data-search-empty hidden>Tidak ada produk yang cocok. Coba kata pencarian lain.</p>
+    </section>
+  </section>
+</Base>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const search = document.querySelector<HTMLInputElement>('[data-product-search]');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-product-card]'));
+    const status = document.querySelector<HTMLElement>('[data-search-status]');
+    const emptyState = document.querySelector<HTMLElement>('[data-search-empty]');
+    const loadMore = document.querySelector<HTMLButtonElement>('[data-load-more]');
+    const loadMoreLabel = loadMore?.querySelector<HTMLElement>('[data-load-more-label]');
+    const loadMoreSpinner = loadMore?.querySelector<HTMLElement>('[data-load-more-spinner]');
+
+    if (!search || !status || !emptyState || !loadMore || !loadMoreLabel || !loadMoreSpinner) return;
+    const pageSize = 6;
+    let matchingCards = cards;
+    let visibleCount = Math.min(pageSize, cards.length);
+    let isLoading = false;
+
+    const renderProducts = () => {
+      const visibleCards = new Set(matchingCards.slice(0, visibleCount));
+      cards.forEach((card) => { card.hidden = !visibleCards.has(card); });
+      status.textContent = `${matchingCards.length} pilihan`;
+      emptyState.hidden = matchingCards.length > 0;
+      loadMore.hidden = visibleCount >= matchingCards.length;
+    };
+
+    const filterProducts = () => {
+      const query = search.value.trim().toLocaleLowerCase('id');
+      matchingCards = cards.filter((card) =>
+        (card.dataset.searchText?.toLocaleLowerCase('id') ?? '').includes(query),
+      );
+      visibleCount = Math.min(pageSize, matchingCards.length);
+      renderProducts();
+    };
+
+    renderProducts();
+    search.addEventListener('input', filterProducts);
+    loadMore.addEventListener('click', () => {
+      if (isLoading) return;
+
+      isLoading = true;
+      loadMore.disabled = true;
+      loadMore.setAttribute('aria-busy', 'true');
+      loadMoreLabel.textContent = 'Memuat...';
+      loadMoreSpinner.hidden = false;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          visibleCount = Math.min(visibleCount + pageSize, matchingCards.length);
+          renderProducts();
+          loadMore.disabled = false;
+          loadMore.removeAttribute('aria-busy');
+          loadMoreLabel.textContent = 'Load more';
+          loadMoreSpinner.hidden = true;
+          isLoading = false;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .catalog-page { max-width: 1080px; margin: 0 auto; padding: 0 0 5rem; }
+  .search-panel { margin: 0 0 1.2rem; }
+  .search-panel input { width: 100%; min-height: 48px; padding: .65rem .85rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); color: var(--ink); font: inherit; font-size: .88rem; }
+  .search-panel input:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }
+  .brand-section { padding: 1.5rem 0 1.3rem; border-bottom: 1px solid var(--line); }
+  .category-section { padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+  .directory-heading { margin: 0 0 .8rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; font-weight: 500; letter-spacing: -.025em; }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
+  h2 { margin: 0; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; letter-spacing: -.03em; }
+  .brand-list, .category-list { display: flex; flex-wrap: wrap; gap: .9rem; margin: 0; padding: .2rem .1rem; list-style: none; }
+  .brand-item { flex: 0 0 var(--icon-card-size); min-width: 0; }
+  .brand-card, .category-link { display: grid; width: 100%; min-height: 110px; justify-items: center; align-content: center; gap: .55rem; padding: .75rem .5rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); color: var(--green-dark); text-align: center; text-decoration: none; box-shadow: var(--card-shadow); transition: border-color .18s ease, color .18s ease, transform .18s ease; }
+  .category-link { flex: 0 0 var(--icon-card-size); }
+  .brand-card:hover, .category-link:hover { transform: translateY(-2px); border-color: var(--brick); color: var(--brick); }
+  .brand-card--apply { border: 1.5px dashed var(--brick); background: transparent; box-shadow: none; }
+  .brand-card--apply:hover { background: var(--surface); }
+  .brand-apply-icon, .brand-logo-placeholder, .category-icon { display: grid; width: var(--icon-size); height: var(--icon-size); place-items: center; color: var(--green); }
+  .brand-apply-icon { color: var(--brick); }
+  .brand-apply-icon svg { width: 42px; height: 42px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .brand-logo-placeholder svg { width: 46px; height: 46px; }
+  .brand-logo-placeholder--dores { width: 84px; }
+  .brand-logo-placeholder--sangkuriang { width: 56px; height: 56px; }
+  .brand-logo-placeholder--golden { width: 56px; height: 56px; overflow: hidden; border-radius: .25rem; }
+  .brand-logo-dores { width: 84px; height: 22px; object-fit: cover; mix-blend-mode: multiply; }
+  .brand-logo-sangkuriang { width: 56px; height: 56px; object-fit: contain; mix-blend-mode: multiply; }
+  .brand-logo-golden { width: 56px; height: 56px; object-fit: cover; }
+  .brand-logo-pusat { width: 66px; height: 66px; border-radius: .25rem; object-fit: contain; }
+  .brand-card-name, .category-name { font-size: .78rem; font-weight: 650; line-height: 1.2; text-align: center; }
+  .category-icon svg { width: 46px; height: 46px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .product-section { padding-top: 1.4rem; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+  .product-count { flex: 0 0 auto; color: var(--muted); font-size: .75rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+  .product-grid [hidden] { display: none; }
+  .load-more { display: flex; min-height: 44px; align-items: center; justify-content: center; gap: .55rem; margin: 1.5rem auto 0; padding: .65rem 1.2rem; border: 1px solid var(--brick); border-radius: .45rem; background: transparent; color: var(--brick); font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
+  .load-more:hover { background: var(--brick); color: var(--surface); }
+  .load-more:focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; }
+  .load-more[hidden] { display: none; }
+  .load-more-spinner { width: 15px; height: 15px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: load-more-spin .7s linear infinite; }
+  .load-more-spinner[hidden] { display: none; }
+  .load-more[aria-busy="true"] { cursor: progress; }
+  @keyframes load-more-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .load-more-spinner { animation-duration: 1.5s; } }
+  .empty-state { padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--card-radius); color: var(--muted); font-size: .85rem; }
+  @media (max-width: 850px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 650px) {
+    .product-grid { grid-template-columns: 1fr; gap: .7rem; }
+  }
+</style>

@@ -1,0 +1,147 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const sumber = {
+  booking: 'https://tamansafari.com/taman-safari-bogor/booking/',
+  faq: 'https://tamansafari.com/faq/',
+};
+---
+<Base
+  title="Taman Safari Bogor: Tiket, Aktivitas, dan Info Kunjungan"
+  description="Panduan Taman Safari Indonesia Bogor: alamat, aktivitas, estimasi Safari Journey, kanal resmi tiket, dan kontak. Cek harga serta jam terbaru sebelum berangkat."
+>
+  <article class="safari-page">
+    <header class="safari-hero">
+      <p class="eyebrow">Panduan wisata Bogor</p>
+      <h1>Taman Safari Indonesia Bogor</h1>
+      <p class="intro">Ringkasan alamat, aktivitas, estimasi Safari Journey, kanal pemesanan resmi, dan kontak pengelola.</p>
+      <p class="checked-date">Informasi diperiksa <time datetime="2026-12-29">29 Desember 2026</time>. Tarif, kuota, jadwal, dan kondisi lalu lintas dapat berubah, terutama saat liburan.</p>
+    </header>
+
+    <section class="safari-section" aria-labelledby="info-title">
+      <h2 id="info-title">Info kunjungan terverifikasi</h2>
+      <dl class="safari-facts">
+        <div>
+          <dt>Alamat</dt>
+          <dd>Jl. Kapten Harun Kabir No. 724, Desa Cibeureum, Kecamatan Cisarua, Kabupaten Bogor, Jawa Barat 16750</dd>
+        </div>
+        <div>
+          <dt>Pemesanan</dt>
+          <dd><a href={sumber.booking} target="_blank" rel="noopener noreferrer">Buka kanal booking resmi Taman Safari Bogor ↗</a></dd>
+        </div>
+        <div>
+          <dt>Aktivitas yang tercantum</dt>
+          <dd>
+            <ul>
+              <li>Safari Siang dan Istana Panda</li>
+              <li>Safari Malam; periksa jadwal yang berlaku sebelum berkunjung</li>
+              <li>EduShow atau presentasi edukasi satwa</li>
+              <li>Amusement Area dan restoran</li>
+            </ul>
+            <a href={sumber.booking} target="_blank" rel="noopener noreferrer">Periksa jadwal dan aktivitas resmi ↗</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Estimasi Safari Journey</dt>
+          <dd>Sekitar 45 menit–1 jam pada hari kerja. Pada akhir pekan atau hari libur, perjalanan dapat berlangsung lebih dari 1 jam.</dd>
+        </div>
+        <div>
+          <dt>Opsi tanpa mobil pribadi</dt>
+          <dd>FAQ resmi menyebut bus fasilitas safari sebagai opsi. Konfirmasikan ketersediaan dan ketentuannya sebelum berangkat.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <aside class="notice" aria-labelledby="check-title">
+      <h2 id="check-title">Perlu dicek sebelum berangkat</h2>
+      <p>Jam operasional dan harga tiket berbeda antar-rujukan, sehingga halaman ini tidak menetapkan angka harga atau jam buka. Periksa kanal <a href={sumber.booking} target="_blank" rel="noopener noreferrer">booking resmi</a> dan <a href={sumber.faq} target="_blank" rel="noopener noreferrer">FAQ resmi</a> sebelum melakukan pemesanan.</p>
+      <p>Pengumuman khusus 29 Desember 2026–3 Januari 2027, tarif parkir, masa berlaku dan perubahan tiket, serta jadwal Safari Malam pada tanggal tertentu belum terkonfirmasi dalam riset ini.</p>
+      <p>Rekayasa lalu lintas di jalur Puncak juga dapat berubah. Periksa informasi dari otoritas terkait pada hari perjalanan.</p>
+    </aside>
+
+    <section class="safari-section" aria-labelledby="contact-title">
+      <h2 id="contact-title">Kontak resmi</h2>
+      <dl class="safari-facts">
+        <div>
+          <dt>Head Office</dt>
+          <dd><a href="tel:+62217224794">+62 21 7224794</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:informasi@tamansafari.com">informasi@tamansafari.com</a></dd>
+        </div>
+        <div>
+          <dt>Informasi Bogor</dt>
+          <dd><a href="tel:+6281213729900">0812-1372-9900</a> (nomor pada rujukan tiket)</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="safari-section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ singkat</h2>
+      <details>
+        <summary>Di mana membeli tiket Taman Safari Bogor?</summary>
+        <p>Gunakan <a href={sumber.booking} target="_blank" rel="noopener noreferrer">kanal booking resmi</a> untuk melihat pilihan tiket dan ketentuan saat checkout.</p>
+      </details>
+      <details>
+        <summary>Berapa lama Safari Journey?</summary>
+        <p>Estimasi yang tercantum dalam riset adalah sekitar 45 menit–1 jam pada hari kerja dan dapat lebih dari 1 jam saat akhir pekan atau libur. Durasi aktual dapat berbeda mengikuti kondisi kunjungan.</p>
+      </details>
+      <details>
+        <summary>Apakah ada pilihan transportasi selain mobil pribadi?</summary>
+        <p>FAQ resmi menyebut bus fasilitas safari sebagai opsi. Cek <a href={sumber.faq} target="_blank" rel="noopener noreferrer">FAQ resmi</a> atau hubungi pengelola untuk memastikan ketersediaan dan ketentuan terbaru.</p>
+      </details>
+      <details>
+        <summary>Bagaimana memastikan jam buka dan harga tiket terbaru?</summary>
+        <p>Rujukan yang diteliti memuat informasi berbeda. Periksa <a href={sumber.booking} target="_blank" rel="noopener noreferrer">halaman booking resmi</a> sebelum berangkat dan ikuti detail yang tampil saat checkout.</p>
+      </details>
+    </section>
+
+    <section class="source-note" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sumber informasi</h2>
+      <ul>
+        <li><a href={sumber.booking} target="_blank" rel="noopener noreferrer">Booking Taman Safari Indonesia Bogor</a></li>
+        <li><a href={sumber.faq} target="_blank" rel="noopener noreferrer">FAQ resmi Taman Safari Indonesia</a></li>
+      </ul>
+      <p>Informasi dirangkum dari rujukan resmi yang tercantum dan diperiksa pada 29 Desember 2026. Detail dapat berubah; konfirmasikan langsung kepada pengelola.</p>
+      <p class="related-link">Lihat juga: <a href="/wisata/kebun-raya-bogor/">Panduan Kebun Raya Bogor</a>.</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .safari-page { max-width: 850px; margin: 0 auto; padding: 2.5rem 0 4rem; }
+  .safari-hero { padding: 2rem clamp(1.2rem, 5vw, 3.2rem) 2.4rem; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--card-shadow); }
+  .eyebrow { margin: 0 0 .6rem; color: var(--brick); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  h1 { max-width: 700px; margin: 0; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; }
+  .intro { max-width: 620px; margin: 1rem 0 .8rem; color: var(--muted); font-size: .95rem; }
+  .checked-date { margin: 0; color: var(--muted); font-size: .75rem; }
+  .safari-section, .source-note { padding: 1.7rem 0 1.4rem; border-bottom: 1px solid var(--line); }
+  h2 { margin: 0 0 .8rem; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; font-weight: 500; letter-spacing: -.025em; }
+  .safari-section > p, .notice p, .source-note p { color: #555148; font-size: .88rem; line-height: 1.7; }
+  .safari-section > p { margin: 0 0 .9rem; }
+  .safari-facts { margin: 0; border-top: 1px solid var(--line); }
+  .safari-facts > div { display: grid; grid-template-columns: minmax(145px, .7fr) 1.5fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); font-size: .82rem; }
+  dd { margin: 0; color: #555148; font-size: .88rem; line-height: 1.7; }
+  dd ul { display: grid; gap: .25rem; margin: 0 0 .45rem; padding-left: 1.1rem; }
+  dd li::marker, .source-note li::marker { color: var(--brick); }
+  a { color: var(--green); text-underline-offset: 3px; }
+  a:hover { color: var(--brick); }
+  .notice { margin: 1.4rem 0 .3rem; padding: 1.1rem 1.25rem; border-left: 3px solid var(--brick); background: var(--surface); }
+  .notice h2 { margin-bottom: .5rem; font-size: 1.35rem; }
+  .notice p { margin: .45rem 0 0; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { min-height: 48px; padding: .85rem 0; color: var(--green-dark); font-size: .9rem; font-weight: 650; cursor: pointer; }
+  .faq details p { margin: 0 0 1rem; color: #555148; font-size: .86rem; line-height: 1.7; }
+  .source-note ul { display: grid; gap: .4rem; margin: 0 0 .8rem; padding-left: 1.2rem; }
+  .source-note li { color: #555148; font-size: .86rem; }
+  .source-note p { margin: 0; font-size: .76rem; }
+  .source-note .related-link { margin-top: .8rem; }
+  @media (max-width: 600px) {
+    .safari-page { padding-top: 1.5rem; }
+    .safari-hero { padding-top: 1.6rem; }
+    .safari-facts > div { grid-template-columns: 1fr; gap: .2rem; }
+  }
+</style>

@@ -37,7 +37,7 @@ const pageMetadata = metadata[slug] ?? {
     <h1>{nama}</h1>
   </section>
   <section class="category-page">
-    <a class="back-link" href="/">← Kembali ke beranda</a>
+    <a class="back-link" href="/oleh-oleh/">← Kembali ke katalog oleh-oleh</a>
     <p class="result-count">{daftar.length} pilihan dalam kategori ini</p>
     <ul class="product-grid">{daftar.map((p) => <KartuProduk p={p} />)}</ul>
   </section>
